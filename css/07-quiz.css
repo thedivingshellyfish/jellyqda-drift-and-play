@@ -1,0 +1,22 @@
+/* jellyqda drift & play · css/07-quiz.css
+   Quiz: Antworten, Fortschrittsbalken, Reihenfolge-Fragen.
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+.quiz .q { font-weight: 700; font-size: 17px; margin: 0 0 12px; }
+.quiz .opts { display: grid; gap: 8px; }
+.quiz .opt { text-align: left; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--line2); background: var(--surface); cursor: pointer; font-size: 15.5px; }
+.quiz .opt:hover:not(:disabled) { border-color: var(--accent); }
+.quiz .opt.right { border-color: var(--good); background: var(--good-soft); }
+.quiz .opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.quiz .opt:disabled { cursor: default; }
+.quiz .why { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--line); }
+.quiz .prog { display: flex; gap: 4px; margin-bottom: 14px; }
+.quiz .prog i { flex: 1; height: 5px; border-radius: 3px; background: var(--line); }
+.quiz .prog i.ok { background: var(--good); }
+.quiz .prog i.no { background: var(--bad); }
+.quiz .prog i.cur { background: var(--accent); }
+.order-pool, .order-picked { display: grid; gap: 6px; }
+.order-picked { min-height: 44px; padding: 8px; border: 1.5px dashed var(--line2); border-radius: 10px; margin-bottom: 10px; counter-reset: ord; }
+.order-picked .opt::before { counter-increment: ord; content: counter(ord) ". "; font-weight: 700; color: var(--accent); }
+.result { text-align: center; padding: 10px 0; }
+.result b.big { font-family: var(--f-display); font-size: 44px; display: block; }

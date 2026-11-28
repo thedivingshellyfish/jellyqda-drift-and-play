@@ -1,0 +1,23 @@
+/* jellyqda drift & play · css/16-logo-und-tauchknopf.css
+   Logo und Hell/Dunkel-Knopf (Qualle taucht auf oder ab).
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+.brand svg.logo { width: 34px; height: 34px; border-radius: 10px; }
+.brand b { font-size: 19px; }
+.brand b .q { font-family: var(--f-display); font-weight: 700; }
+#themebtn { padding: 0; overflow: hidden; }
+#themebtn svg { width: 30px; height: 30px; }
+#themebtn .tw { fill: #bfeaf7; transition: fill .6s; }
+#themebtn .tbell { fill: #fff; stroke: #4c3fb0; stroke-width: 2; }
+#themebtn .ttent { stroke: #7a6ee0; stroke-width: 3; fill: none; stroke-linecap: round; }
+#themebtn .teye { fill: #4c3fb0; }
+#themebtn .tbubs circle { fill: none; stroke: #2a9ac6; stroke-width: 1.4; animation: tbub 2.6s linear infinite; }
+#themebtn .tbubs circle:nth-child(2) { animation-delay: -.9s; } #themebtn .tbubs circle:nth-child(3) { animation-delay: -1.7s; }
+@keyframes tbub { from { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-46px); opacity: 0; } }
+#themebtn .tj { transform-box: view-box; transform-origin: 32px 32px; transition: transform .8s cubic-bezier(.5,-0.3,.4,1.4); transform: translateY(-3px); }
+#themebtn .tj-in { animation: tjswim 1.6s ease-in-out infinite; transform-box: view-box; transform-origin: 32px 32px; }
+@keyframes tjswim { 50% { transform: translateY(-2.5px) scale(1.04, .96); } }
+#themebtn.down .tj { transform: translateY(4px) rotate(180deg); }
+#themebtn.down .tw { fill: #0b2a4a; }
+#themebtn.down .tbubs circle { stroke: #6fc6ef; }
+#themebtn.down .tbell { fill: #e8e4ff; }

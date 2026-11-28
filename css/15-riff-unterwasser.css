@@ -1,0 +1,40 @@
+/* jellyqda drift & play · css/15-riff-unterwasser.css
+   Skill-Riff als Unterwasserwelt: Wasser, Sand, Seegras, Korallenäste.
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+:root { --reef-1: #8fe0ef; --reef-2: #2a9ac6; --reef-3: #0f5a8a; --reef-sand: #e9d7ae; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --reef-1: #0e4468; --reef-2: #072a47; --reef-3: #020c1a; --reef-sand: #3b3426; } }
+:root[data-theme="dark"] { --reef-1: #0e4468; --reef-2: #072a47; --reef-3: #020c1a; --reef-sand: #3b3426; }
+.gscreen { background: linear-gradient(180deg, var(--reef-1) 0%, var(--reef-2) 38%, var(--reef-3) 100%); }
+.gscreen::before { opacity: 0; }
+.gtree { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.18)); border-color: rgba(255,255,255,.18); }
+.gt-title { text-shadow: 0 2px 8px rgba(0,30,60,.4); }
+.gt-sub { color: rgba(235,248,255,.85); }
+.ghints { color: rgba(235,248,255,.9); }
+.gtree .sand { fill: var(--reef-sand); opacity: .9; }
+.gtree .ray { animation: rayshift 9s ease-in-out infinite; }
+@keyframes rayshift { 50% { opacity: .45; transform: translateX(30px); } }
+.gtree .weed { fill: none; stroke-width: 4; stroke-linecap: round; opacity: .55; animation: weedsway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes weedsway { 50% { transform: skewX(10deg); } }
+.reef-bub { fill: none; stroke: rgba(235,250,255,.65); stroke-width: 1.2; animation: reefbub 8s linear infinite; }
+@keyframes reefbub { to { transform: translateY(-1200px); opacity: 0; } }
+.gt-lane { paint-order: stroke; stroke: rgba(0,25,45,.55); stroke-width: 3px; }
+.gt-lane-sub { fill: #f3f8ff; paint-order: stroke; stroke: rgba(0,25,45,.5); stroke-width: 3px; }
+.gt-edge { stroke-width: 7; stroke-linecap: round; opacity: .3; }
+.gt-edge.dark { stroke: #efe6d8; }
+.gt-edge.lit { opacity: 1; filter: drop-shadow(0 0 4px rgba(255,255,255,.5)); }
+.gt-edge.half { opacity: .6; stroke-dasharray: none; }
+.gt-edge.cross { stroke-width: 2; opacity: .18; stroke-dasharray: 3 7; filter: none; }
+.gt-edge.cross.lit { opacity: .45; }
+.gt-edge.faint { opacity: 0; }
+.gt-edge.hot { opacity: 1; stroke: #fff !important; stroke-width: 7; }
+.gt-edge.cross.hot { stroke-width: 3; stroke-dasharray: none; }
+.gt-edge.out { opacity: .95; stroke: #b8ffd9 !important; stroke-dasharray: 2 10; }
+.gt-node .lbl { fill: #fff; paint-order: stroke; stroke: rgba(0,25,45,.6); stroke-width: 3px; }
+.gt-node .hex { fill: rgba(5,30,55,.55); }
+.gt-node.locked .hex { fill: rgba(240,232,220,.28); stroke: rgba(240,232,220,.75); }
+.gt-node.locked .inner { stroke: rgba(240,232,220,.6); }
+.gt-node.locked .glyph { fill: rgba(250,245,238,.85); }
+.gt-node.locked .lbl { fill: rgba(250,245,238,.9); }
+.gt-node .lock rect { fill: rgba(250,245,238,.85); } .gt-node .lock path { stroke: rgba(250,245,238,.85); }
+.hx.dark { background: #e9e0d2; }

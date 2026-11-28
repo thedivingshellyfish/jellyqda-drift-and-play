@@ -1,0 +1,154 @@
+# jellyqda drift & play
+
+**jellyqda spielerisch lernen.** Eine Lern-App in einfacher Sprache für das R-Paket
+[jellyqda](https://github.com/thedivingshellyfish/jellyqda) (qualitative Inhaltsanalyse, offline).
+Du lernst Schritt für Schritt, wie jellyqda funktioniert: von den Grundlagen (Git, R, SQL, HTML/CSS,
+JavaScript, Regex, Shiny) bis zu jeder einzelnen R-Datei, dem Undo-Mechanismus und der Shiny-App.
+
+![Skill-Riff](docs/screenshots/skill-riff.png)
+
+## Was drin ist
+
+| Bereich | Was du dort machst |
+|---|---|
+| **Start** | Deine Begleit-Qualle wächst mit deinen XP über 7 Stufen (Planula → Tiefsee-Meduse). „Dein Riff“ zeigt jeden Skill als Wabe, der **Tiefenmesser** zeigt, wie tief du schon getaucht bist, und die **Muschelsammlung** deine Abzeichen. |
+| **Skill-Riff** | 46 Lektionen als Unterwasser-Riff. Bestandene Skills leuchten, gesperrte sind ausgebleicht. Klicken zeigt Details, Ziehen mit der Maus verschiebt das Riff. |
+| **Lektionen** | „Einfach gesagt“, dann Schritt für Schritt mit kurzen Checks. Jedes unterstrichene Wort im Code und im Text erklärt sich beim Antippen. Am Ende ein Quiz (bestanden ab 80 %). |
+| **Quallen** | Jede der 240 R-Funktionen ist eine Qualle. **Eier** (nach Skill und Schwierigkeit) → **Brutkasten** (Aufzucht mit 5 Minispielen) → **Aquarium** (füttern mit Code: Zeilen ordnen, abtippen oder aus dem Kopf schreiben). |
+| **Code-Atlas** | Alle Dateien mit Quelltext, alle Funktionen mit Aufruf-Grafik, die JS↔R-Brücke und alle Tests – automatisch aus dem jellyqda-Repository gelesen. |
+| **Spielwiese → Spiele** | **Tägliche Strömung** (3 Fragen pro Tag, Serien-Bonus) · **Reise des Klicks** (ein Coding reist von der Maus bis in die Datenbank) · **Bug-Jagd** (Fehler in echtem jellyqda-Code finden) · **Erklär-Werkstatt** (Funktionen in eigenen Worten erklären) · **Expedition** (ein Interview von `qda_open()` bis zum Bericht auswerten) · **R-Konsole** (echtes R im Browser mit webR, inklusive einiger echter jellyqda-Funktionen) |
+| **Spielwiese → Labore / Training** | 9 Labore (Git-Simulator, echtes SQLite im Browser mit JOIN-Spiel, Regex, JS-Konsole, CSS, Offsets, Undo, Abfragen, Kappa) und ein Training mit 7 Modi. |
+| **Glossar** | Alle Begriffe in einfachen Worten. |
+
+<p>
+<img src="docs/screenshots/lektion.png" width="49%" alt="Lektion Schritt für Schritt">
+<img src="docs/screenshots/aquarium.png" width="49%" alt="Aquarium">
+</p>
+
+## Starten
+
+Kein Build, keine Installation. Zwei Möglichkeiten:
+
+```bash
+# 1. einfach öffnen
+open index.html            # macOS  (Linux: xdg-open index.html, Windows: Doppelklick)
+
+# 2. oder mit einem kleinen lokalen Server
+python3 -m http.server 8000
+# dann im Browser: http://localhost:8000
+```
+
+Alles läuft offline. Nur drei Dinge kommen aus dem Netz, wenn vorhanden: die Schriften (Google Fonts),
+für das SQL-Labor die Bibliothek [sql.js](https://github.com/sql-js/sql.js) und für die R-Konsole
+[webR](https://docs.r-wasm.org/webr/) (ca. 30 MB beim ersten Start).
+Ohne Netz gibt es Ersatzschriften; SQL-Labor und R-Konsole sagen dann Bescheid.
+
+Der Spielstand liegt nur im `localStorage` deines Browsers. Über das Disketten-Symbol oben rechts
+kannst du ihn als Text sichern und auf ein anderes Gerät übertragen.
+
+Auf GitHub Pages läuft die App ebenfalls: Repository → Settings → Pages → Branch `main`, Ordner `/`.
+
+## Projektstruktur
+
+```text
+jellyqda-drift-and-play/
+├── index.html                 Seitengerüst: lädt alle CSS- und JS-Dateien in fester Reihenfolge
+├── css/                       Aussehen, nach Bereichen getrennt (Reihenfolge = Kaskade)
+│   ├── 01-grundlagen-und-farben.css   Farb-Tokens für hell und dunkel, Schriften
+│   ├── …                              ein Bereich pro Datei (Kopfzeile, Lektion, Quallen, Riff …)
+│   ├── 17-extras.css                  Lernspiele
+│   └── 18-smartphone.css              Handy-Ansicht, steht absichtlich zuletzt
+├── js/
+│   ├── core/                  Der Kern (wird zuerst geladen)
+│   │   ├── 01-helfer.js       esc, shuffle, toast …
+│   │   ├── 02-index.js        Nachschlage-Tabellen: Dateien, Funktionen, Skills
+│   │   ├── 03-fortschritt.js  Spielstand, XP, Stufen, Schnittstelle window.JQLW.api
+│   │   ├── 04-syntax.js       Syntax-Farben + antippbare Wörter im Code
+│   │   ├── 05-markdown.js     Lektions-Text → HTML (mit echtem Quelltext)
+│   │   ├── 06-quiz.js         Quiz-Maschine
+│   │   ├── 07-auto-fragen.js  Fragen, die direkt aus dem Code erzeugt werden
+│   │   └── 08-rahmen.js       Reiter, view(), Begleit-Qualle
+│   ├── views/                 Eine Datei pro Ansicht (Start, Skill-Riff, Lektion, Code-Atlas …)
+│   ├── labs/                  Eine Datei pro Labor (git.js, sql.js, regex.js, …)
+│   ├── games/                 Quallen: Zustand, Zeichnen, Minispiele, Aufzucht, Füttern, Ansichten, Schwärme
+│   ├── extras/                Lernspiele: tiefe.js, muscheln.js, stroemung.js, bug-jagd.js,
+│   │                          erklaer-werkstatt.js, reise-des-klicks.js, expedition.js, r-konsole.js
+│   └── router.js              Startet die App (immer zuletzt geladen)
+├── content/                   Von Hand geschriebene Inhalte
+│   ├── grundlagen.js          Zweige + Lektionen zu Git, R, SQL, Web, JS, Regex, Shiny
+│   ├── jellyqda.js            Lektionen zu jellyqda selbst + Glossar
+│   └── einfach.js             „Einfach gesagt“, Erklärungen für Wörter im Code, Funktionen in einfachen Worten
+├── data/
+│   ├── jq-data.js             AUTOMATISCH erzeugt aus dem jellyqda-Repository (nicht von Hand ändern)
+│   └── JELLYQDA-LICENSE       Lizenz von jellyqda (MIT), weil jq-data.js dessen Quelltext enthält
+├── tools/
+│   └── build_data.py          erzeugt data/jq-data.js
+└── docs/screenshots/          Bilder für diese README
+```
+
+Jede JS-Datei beginnt mit einem Kopfkommentar: **was** sie tut, **was** sie bereitstellt und **was** sie braucht.
+
+### Wie der Code zusammenhängt
+
+- **Kein Framework, kein Build-Schritt.** Alle Skripte sind normale `<script>`-Dateien und teilen sich
+  einen gemeinsamen (globalen) Namensraum. Eine Funktion aus `js/core/01-helfer.js` ist überall verfügbar.
+- **Ladereihenfolge** (in `index.html`): Daten → Inhalte → `core` → `views` → `labs` → `games` → `extras` → `router.js`.
+  Nur Code, der *beim Laden sofort* läuft, hängt von der Reihenfolge ab (z. B. baut `02-index.js` die
+  Tabellen aus `data/jq-data.js`). Alles andere läuft erst, wenn die App eine Ansicht zeigt.
+- **Ansichten**: Jede Ansicht ist eine Funktion `vName()`, die mit `view(html, reiter)` ihr HTML in
+  `<main id="app">` schreibt. `js/router.js` entscheidet anhand der Adresse (`#baum`, `#skill-g-sql`,
+  `#qualle-qda-code` …), welche Ansicht gezeigt wird.
+- **Labore** registrieren sich als `JQLABS.<name>(host)`, **Quallen-Ansichten** als `JQGAMES.v…()`.
+  Beide greifen über `window.JQLW.api` auf den Kern zu.
+- **Spielstand**: das Objekt `S` in `js/core/03-fortschritt.js`, gespeichert unter dem Schlüssel
+  `jellyqda-lernwelt-v1` im `localStorage`.
+
+## Inhalte bearbeiten
+
+Eine Lektion ist ein Objekt in `content/grundlagen.js` oder `content/jellyqda.js`:
+
+```js
+{
+  id: "k-coding", branch: "kern", title: "Codings & Zeichen-Offsets", short: "Codings",
+  req: ["k-import", "k-codes"],      // Voraussetzungen = Äste im Skill-Riff
+  xp: 60, lab: "offset",             // optional: ein Labor in der Lektion
+  files: ["R/coding.R"], fns: ["qda_code", "qda_codings"],
+  lesson: `Text in einfachem Markdown …`,
+  quiz: [ { q: "Frage?", o: ["A", "B", "C"], a: 1, w: "Erklärung" } ]
+}
+```
+
+Im Lektionstext funktionieren:
+
+- `**fett**`, `` `code` ``, `==Markierung==`, Listen mit `- `, Code-Blöcke mit ```` ```r ````
+- `[[qda_code]]` → Link in den Funktions-Atlas, `[[R/coding.R]]` → Link in den Datei-Explorer
+- `{{fn:qda_code|30}}` → die ersten 30 Zeilen der echten Funktion
+- `{{src:R/open.R|PRAGMA busy|6}}` → 6 Zeilen ab der Zeile, die den Text enthält
+
+Code-Ausschnitte werden über **Ankertexte** gefunden, nicht über Zeilennummern. Ändert sich jellyqda,
+bleiben die Lektionen meist richtig. Findet ein Anker nichts mehr, zeigt die Lektion an dieser Stelle einen Hinweis.
+
+Weitere Fragetypen: `{t: "order", q, items: [...]}` (Reihenfolge) und `{t: "in", q, a: ["Antwort"]}` (Eingabe).
+Einfache Erklärungen für Wörter im Code stehen in `content/einfach.js` unter `JQC.words`.
+
+## Neue Bugs für die Bug-Jagd
+
+In `js/extras/bug-jagd.js` steht die Liste `BUGS`. Ein Eintrag braucht die Datei, den Originaltext
+(genau so, wie er im Code steht), den eingebauten Fehler, eine Erklärung und den passenden Skill.
+Findet sich der Originaltext nach einem jellyqda-Update nicht mehr, wird der Fall übersprungen.
+
+## Daten aktualisieren (neue jellyqda-Version)
+
+```bash
+git clone https://github.com/thedivingshellyfish/jellyqda ../jellyqda
+python3 tools/build_data.py ../jellyqda data/jq-data.js
+```
+
+Das Skript liest Dateibaum, Quelltext, alle Funktionen mit roxygen-Titel, den Aufruf-Graph,
+die JS↔R-Brücke, die Tests und das SQL-Schema neu ein.
+
+## Lizenz
+
+- Der Inhalt von `data/jq-data.js` stammt aus [jellyqda](https://github.com/thedivingshellyfish/jellyqda)
+  und steht unter der MIT-Lizenz (siehe `data/JELLYQDA-LICENSE`).
+- Für den Rest dieses Projekts ist noch keine Lizenz festgelegt.

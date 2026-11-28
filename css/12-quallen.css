@@ -1,0 +1,44 @@
+/* jellyqda drift & play · css/12-quallen.css
+   Quallen: Animationen, Aquarium, Karten, Code-Puzzle, Memory, JOIN-Spiel.
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+.jelly.anim .jb { animation: jpulse 3.2s ease-in-out infinite; transform-origin: 50% 40%; transform-box: fill-box; }
+.jelly.anim .tn { animation: jsway 2.6s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
+@keyframes jpulse { 50% { transform: scale(1.06, .95); } }
+@keyframes jsway { 50% { transform: skewX(8deg); } }
+.tank { position: relative; height: 260px; border-radius: 18px; overflow: hidden; background: radial-gradient(600px 200px at 50% -10%, rgba(120,200,255,.35), transparent 70%), linear-gradient(180deg, #0c3a5e 0%, #072540 55%, #04172b 100%); border: 1px solid #0f4b73; }
+.tank::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30px; background: linear-gradient(180deg, transparent, rgba(194,170,120,.35)); }
+.tank-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #cfe8fb; text-align: center; padding: 20px; margin: 0; }
+.swim { position: absolute; display: flex; flex-direction: column; align-items: center; text-decoration: none; animation: jswim 7s ease-in-out infinite alternate; z-index: 1; }
+.swim span { font-family: var(--f-mono); font-size: 10.5px; color: #d8efff; background: rgba(4,23,43,.6); padding: 0 5px; border-radius: 4px; margin-top: -10px; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.swim:hover span, .swim:focus span { opacity: 1; }
+@keyframes jswim { 0% { transform: translate(0, 0); } 50% { transform: translate(14px, -16px); } 100% { transform: translate(-12px, 8px); } }
+.small-tank { height: auto; min-height: 220px; width: 220px; display: grid; place-items: center; flex: none; }
+.jhero { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.jhero > div:last-child { flex: 1; min-width: 240px; }
+.jgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.jcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); text-align: center; }
+.jcard:hover { border-color: var(--accent); }
+.jcard .jn { font-family: var(--f-mono); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.jcard .meter { width: 100%; }
+.jcard.mood-hungrig, .jcard.mood-blass { border-color: var(--bad); }
+.pblock { display: block; width: 100%; text-align: left; padding: 7px 10px; margin: 0 0 5px; border-radius: 8px; border: 1.5px solid var(--line2); background: var(--code-bg); cursor: pointer; font-family: var(--f-mono); font-size: 13px; white-space: pre; overflow-x: auto; color: var(--code-ink); }
+.pblock code { font-size: 13px; }
+.pblock:hover:not(:disabled) { border-color: var(--accent); }
+.pblock.right { border-color: var(--good); background: var(--good-soft); }
+.pblock.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.pblock.ref { cursor: default; opacity: .85; }
+.pans { border: 1.5px dashed var(--accent); border-radius: 12px; padding: 8px; background: var(--accent-soft); }
+.pans .pblock { counter-increment: pl; }
+.pans-list { counter-reset: pl; margin-top: 6px; }
+.memo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.mcard { min-height: 84px; border-radius: 12px; border: 1.5px solid var(--line2); background: linear-gradient(135deg, #0c3a5e, #072540); color: #cfe8fb; cursor: pointer; padding: 8px; font-size: 13.5px; }
+.mcard span { font-size: 26px; font-weight: 800; opacity: .6; }
+.mcard.up { background: var(--surface); color: var(--ink); }
+.mcard.done { border-color: var(--good); background: var(--good-soft); color: var(--ink); }
+.joingrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.jrow { display: grid; grid-template-columns: 50px 1fr 1fr; gap: 8px; width: 100%; text-align: left; padding: 8px 10px; margin-top: 6px; border-radius: 10px; border: 1.5px solid var(--line2); background: var(--surface); cursor: pointer; font-size: 14px; }
+[data-s].jrow { grid-template-columns: 60px 1fr; }
+.jrow.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.jrow.ok { border-color: var(--good); background: var(--good-soft); }
+.jrow:hover:not(:disabled) { border-color: var(--accent); }

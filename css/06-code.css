@@ -1,0 +1,22 @@
+/* jellyqda drift & play · css/06-code.css
+   Code-Blöcke mit Zeilennummern und Syntaxfarben.
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+.code { background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0 0 16px; }
+.code .cap { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); background: var(--surface2); }
+.code .cap a { font-family: var(--f-mono); text-decoration: none; }
+.code pre { margin: 0; padding: 10px 0; overflow-x: auto; font-size: 13px; line-height: 1.55; color: var(--code-ink); }
+.code .l { display: flex; min-width: max-content; padding-right: 14px; }
+.code .l .n { width: 3.6em; flex: none; text-align: right; padding-right: 12px; color: var(--tk-com); user-select: none; opacity: .75; }
+.code .l .x { white-space: pre; }
+.code .l.hit { background: var(--accent-soft); }
+.code .l.hit .n { color: var(--accent); opacity: 1; font-weight: 700; }
+.code.plain pre { padding: 10px 14px; white-space: pre; }
+.k-com { color: var(--tk-com); font-style: italic; }
+.k-str { color: var(--tk-str); }
+.k-num { color: var(--tk-num); }
+.k-kw { color: var(--tk-kw); font-weight: 600; }
+.k-fn { color: var(--tk-fn); }
+a.k-fn { text-decoration: none; border-bottom: 1px dotted currentColor; }
+.k-op { color: var(--tk-op); }
+.k-prop { color: var(--tk-prop); }

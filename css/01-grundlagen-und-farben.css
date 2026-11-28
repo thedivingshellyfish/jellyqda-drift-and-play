@@ -1,0 +1,81 @@
+/* jellyqda drift & play · css/01-grundlagen-und-farben.css
+   Farben (Tokens) für hell und dunkel, Schriften, Grundregeln.
+   Die CSS-Dateien werden in Nummern-Reihenfolge geladen: spätere Regeln gewinnen. */
+
+/* Layout-Idee: Ein Transkript mit Textmarker. Inhalte sitzen auf ruhigem Papier,
+   Fortschritt und Zweige tragen die Okabe-Ito-Farben, die jellyqda selbst für Codes nutzt. */
+:root {
+  --bg: #eef2f4;
+  --surface: #ffffff;
+  --surface2: #f6f8f9;
+  --ink: #15202a;
+  --ink2: #3a4856;
+  --muted: #64727f;
+  --line: #d9e0e5;
+  --line2: #c3ccd3;
+  --accent: #0b6aa8;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(11, 106, 168, .10);
+  --good: #0f7b5c;
+  --good-soft: rgba(15, 123, 92, .12);
+  --bad: #b3261e;
+  --bad-soft: rgba(179, 38, 30, .10);
+  --warn: #9a5b00;
+  --mark: rgba(230, 159, 0, .32);
+  --code-bg: #f3f6f8;
+  --code-ink: #1d2a35;
+  --tk-com: #6f7d88;
+  --tk-str: #116b38;
+  --tk-num: #9a4a00;
+  --tk-kw: #7a2ea6;
+  --tk-fn: #0b5fa0;
+  --tk-op: #8a3b12;
+  --tk-prop: #8c2350;
+  --b-grund: #2f8fc9;
+  --b-kern: #c17f00;
+  --b-analyse: #00835f;
+  --b-team: #b0558f;
+  --b-app: #0062a0;
+  --b-meister: #c24f00;
+  --shadow: 0 1px 2px rgba(21, 32, 42, .06), 0 6px 18px rgba(21, 32, 42, .06);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --r: 12px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1317; --surface: #111c22; --surface2: #15232a; --ink: #e2eaee; --ink2: #b9c7ce; --muted: #8b9ea8;
+    --line: #213139; --line2: #2d414b; --accent: #56b4e9; --accent-ink: #06202f; --accent-soft: rgba(86, 180, 233, .14);
+    --good: #4cc79b; --good-soft: rgba(76, 199, 155, .14); --bad: #f08a7e; --bad-soft: rgba(240, 138, 126, .13); --warn: #f0c060;
+    --mark: rgba(230, 159, 0, .34); --code-bg: #0d171c; --code-ink: #d6e2e8;
+    --tk-com: #6f8691; --tk-str: #9fd8a6; --tk-num: #f2b880; --tk-kw: #d1a0f0; --tk-fn: #8cc8f5; --tk-op: #f0a080; --tk-prop: #f29ac0;
+    --b-grund: #56b4e9; --b-kern: #e6a628; --b-analyse: #2fbf8f; --b-team: #d98ec0; --b-app: #4d9be0; --b-meister: #ef7a35;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1317; --surface: #111c22; --surface2: #15232a; --ink: #e2eaee; --ink2: #b9c7ce; --muted: #8b9ea8;
+  --line: #213139; --line2: #2d414b; --accent: #56b4e9; --accent-ink: #06202f; --accent-soft: rgba(86, 180, 233, .14);
+  --good: #4cc79b; --good-soft: rgba(76, 199, 155, .14); --bad: #f08a7e; --bad-soft: rgba(240, 138, 126, .13); --warn: #f0c060;
+  --mark: rgba(230, 159, 0, .34); --code-bg: #0d171c; --code-ink: #d6e2e8;
+  --tk-com: #6f8691; --tk-str: #9fd8a6; --tk-num: #f2b880; --tk-kw: #d1a0f0; --tk-fn: #8cc8f5; --tk-op: #f0a080; --tk-prop: #f29ac0;
+  --b-grund: #56b4e9; --b-kern: #e6a628; --b-analyse: #2fbf8f; --b-team: #d98ec0; --b-app: #4d9be0; --b-meister: #ef7a35;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--f-body); }
+a { color: var(--accent); }
+button, input, textarea, select { font: inherit; color: inherit; }
+code, pre, .mono { font-family: var(--f-mono); font-size: .88em; }
+code, pre, .mono, textarea, .pblock, .code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) { .lvl > span:first-child { display: none; } .lvl .bar { width: 56px; } .brand b { font-size: 18px; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--f-display); letter-spacing: -.01em; text-wrap: balance; line-height: 1.2; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
