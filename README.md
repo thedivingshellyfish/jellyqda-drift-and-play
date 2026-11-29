@@ -8,10 +8,6 @@ regex, Shiny) to every single R file, the undo mechanism and the Shiny app.
 - **English:** https://thedivingshellyfish.github.io/jellyqda-drift-and-play/
 - **Deutsch:** https://thedivingshellyfish.github.io/jellyqda-drift-and-play/de/ · [README auf Deutsch](README.de.md)
 
-> The interface, the games, the labs, the glossary and the “simply put” texts are in English.
-> The **lessons and their quizzes** are being translated skill by skill; until then the English
-> page shows them in German, with a note.
-
 ![Skill reef](docs/screenshots/skill-riff.png)
 
 ## What’s inside
@@ -73,9 +69,11 @@ interview.
   the translation from `js/core/00-en.js` (German text → English text). For sentences whose word order
   differs there is `TF("Noch {1} XP bis {2}", a, b)`.
 - **Content:** branches, skill names, the glossary, “simply put”, the explanations of words in the code
-  and of the functions are in English in `content/en/inhalte.js`. The **lessons and quizzes** are being
-  translated package by package (`content/en/lektionen-*.js`, same ids and the same answer positions
-  as the German ones); a skill without an English lesson shows its German lesson with a note.
+  and of the functions are in English in `content/en/inhalte.js`. The **lessons and quizzes** are in
+  `content/en/lektionen-1-grundlagen.js` … `lektionen-4-team-app-meister.js`: same ids, same steps and
+  the same answer positions as the German ones, so progress and quiz answers stay valid when you switch.
+  **When you change a German lesson, change the English one too.** A skill without an English lesson
+  would show its German lesson on the English page, with a note.
 - **`de/index.html` is generated**, not edited by hand: after every change to `index.html`, run
   `python3 tools/build_de.py`.
 - **Check:** `node tools/i18n_check.js` lists every `T("…")` text without an English version and
@@ -121,7 +119,7 @@ jellyqda-drift-and-play/
 │   ├── jellyqda.js            lessons on jellyqda itself + glossary
 │   ├── einfach.js             “simply put”, explanations of words in code, functions in plain words
 │   └── en/                    English: inhalte.js (names, glossary, “simply put” …) and
-│                              lektionen-1-grundlagen.js … (lessons + quizzes, one file per package)
+│                              lektionen-1 … 4-*.js (lessons + quizzes, one file per package)
 ├── data/
 │   ├── jq-data.js             GENERATED from the jellyqda repository (do not edit by hand)
 │   └── JELLYQDA-LICENSE       licence of jellyqda (MIT), because jq-data.js contains its source code

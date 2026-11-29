@@ -69,9 +69,11 @@ Nur die Expedition hat je Sprache einen eigenen Stand, weil ihre Codings Zeichen
   englischen die Übersetzung aus `js/core/00-en.js` (deutscher Text → englischer Text). Für Sätze mit
   anderer Wortstellung gibt es `TF("Noch {1} XP bis {2}", a, b)`.
 - **Inhalte:** Zweige, Skill-Namen, Glossar, „Einfach gesagt“, die Erklärungen der Wörter im Code und
-  der Funktionen stehen englisch in `content/en/inhalte.js`. Die **Lektionen und Quizfragen** werden
-  Paket für Paket übersetzt (`content/en/lektionen-*.js`, gleiche ids und gleiche Antwort-Positionen
-  wie auf Deutsch); ein Skill ohne englische Lektion zeigt dort die deutsche mit einem Hinweis.
+  der Funktionen stehen englisch in `content/en/inhalte.js`. Die **Lektionen und Quizfragen** stehen in
+  `content/en/lektionen-1-grundlagen.js` … `lektionen-4-team-app-meister.js`: gleiche ids, gleiche
+  Schritte und gleiche Antwort-Positionen wie auf Deutsch, damit Fortschritt und Quiz-Antworten beim
+  Sprachwechsel gültig bleiben. **Wer eine deutsche Lektion ändert, ändert die englische mit.** Ein
+  Skill ohne englische Lektion würde auf der englischen Seite deutsch erscheinen, mit einem Hinweis.
 - **`de/index.html` wird erzeugt**, nicht von Hand geändert: Nach jeder Änderung an `index.html`
   `python3 tools/build_de.py` ausführen.
 - **Prüfen:** `node tools/i18n_check.js` listet jeden `T("…")`-Text ohne englische Fassung und
@@ -118,7 +120,7 @@ jellyqda-drift-and-play/
 │   ├── jellyqda.js            Lektionen zu jellyqda selbst + Glossar
 │   ├── einfach.js             „Einfach gesagt“, Erklärungen für Wörter im Code, Funktionen in einfachen Worten
 │   └── en/                    Englisch: inhalte.js (Namen, Glossar, „Simply put“ …) und
-│                              lektionen-1-grundlagen.js … (Lektionen + Quiz, eine Datei pro Paket)
+│                              lektionen-1 … 4-*.js (Lektionen + Quiz, eine Datei pro Paket)
 ├── data/
 │   ├── jq-data.js             AUTOMATISCH erzeugt aus dem jellyqda-Repository (nicht von Hand ändern)
 │   └── JELLYQDA-LICENSE       Lizenz von jellyqda (MIT), weil jq-data.js dessen Quelltext enthält

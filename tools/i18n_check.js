@@ -46,11 +46,27 @@ process.exitCode = missing.length ? 1 : 0;
   var refs = function (t) { return (t.match(/\{\{[^}]+\}\}|\[\[[^\]]+\]\]/g) || []).sort().join(" | "); };
   var blocks = function (t) { return t.trim().split(/\n\s*\n/).length; };
   var fences = function (t) { return (t.match(/```/g) || []).length; };
+  // Number of steps as js/views/lektion-schritte.js forms them: every
+  // paragraph starts a step, lists / code / source excerpts join the step
+  // before, and a step that is a single paragraph under 90 visible
+  // characters is joined with the next one.
+  var stepCount = function (t) {
+    var steps = [];
+    t.trim().split(/\n\s*\n/).forEach(function (b) {
+      var isP = !/^(- |```|\{\{)/.test(b.trim());
+      if (isP || !steps.length) steps.push([{ p: isP, len: b.replace(/\*\*|==|`/g, "").replace(/\[\[([^\]]+)\]\]/g, "$1").trim().length }]);
+      else steps[steps.length - 1].push({ p: false });
+    });
+    var out = [];
+    steps.forEach(function (st) { var prev = out[out.length - 1]; if (prev && prev.length === 1 && prev[0].p && prev[0].len < 90) prev.push.apply(prev, st); else out.push(st); });
+    return out.length;
+  };
   c.JQC.skills.forEach(function (s) {
     var e = EL[s.id]; if (!e) return; done++;
     var p = function (m) { probs.push(s.id + ": " + m); };
     if (blocks(e.lesson) !== blocks(s.lesson)) p("lesson has " + blocks(e.lesson) + " blocks, German " + blocks(s.lesson));
     if (fences(e.lesson) !== fences(s.lesson)) p("different number of code fences");
+    if (stepCount(e.lesson) !== stepCount(s.lesson)) p("the lesson would have " + stepCount(e.lesson) + " steps, German " + stepCount(s.lesson) + " (a paragraph under 90 characters is joined with the next one)");
     if (refs(e.lesson) !== refs(s.lesson)) p("references differ:\n      EN " + refs(e.lesson) + "\n      DE " + refs(s.lesson));
     var qd = s.quiz || [], qe = e.quiz || [];
     if (qd.length !== qe.length) p("quiz has " + qe.length + " questions, German " + qd.length);
