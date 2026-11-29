@@ -70,10 +70,13 @@ Nur die Expedition hat je Sprache einen eigenen Stand, weil ihre Codings Zeichen
   anderer Wortstellung gibt es `TF("Noch {1} XP bis {2}", a, b)`.
 - **Inhalte:** Zweige, Skill-Namen, Glossar, „Einfach gesagt“, die Erklärungen der Wörter im Code und
   der Funktionen stehen englisch in `content/en/inhalte.js`. Die **Lektionen und Quizfragen** werden
-  Skill für Skill übersetzt; bis dahin zeigt die englische Seite sie deutsch mit einem Hinweis.
+  Paket für Paket übersetzt (`content/en/lektionen-*.js`, gleiche ids und gleiche Antwort-Positionen
+  wie auf Deutsch); ein Skill ohne englische Lektion zeigt dort die deutsche mit einem Hinweis.
 - **`de/index.html` wird erzeugt**, nicht von Hand geändert: Nach jeder Änderung an `index.html`
   `python3 tools/build_de.py` ausführen.
-- **Prüfen:** `node tools/i18n_check.js` listet jeden `T("…")`-Text ohne englische Fassung.
+- **Prüfen:** `node tools/i18n_check.js` listet jeden `T("…")`-Text ohne englische Fassung und
+  vergleicht jede englische Lektion mit der deutschen (Schritte, Code-Blöcke, Quelltext-Ausschnitte,
+  Quiz-Antworten).
 
 ## Projektstruktur
 
@@ -114,7 +117,8 @@ jellyqda-drift-and-play/
 │   ├── grundlagen.js          Zweige + Lektionen zu Git, R, SQL, Web, JS, Regex, Shiny
 │   ├── jellyqda.js            Lektionen zu jellyqda selbst + Glossar
 │   ├── einfach.js             „Einfach gesagt“, Erklärungen für Wörter im Code, Funktionen in einfachen Worten
-│   └── en/inhalte.js          dieselben Inhalte auf Englisch (Namen, Glossar, „Simply put“ …)
+│   └── en/                    Englisch: inhalte.js (Namen, Glossar, „Simply put“ …) und
+│                              lektionen-1-grundlagen.js … (Lektionen + Quiz, eine Datei pro Paket)
 ├── data/
 │   ├── jq-data.js             AUTOMATISCH erzeugt aus dem jellyqda-Repository (nicht von Hand ändern)
 │   └── JELLYQDA-LICENSE       Lizenz von jellyqda (MIT), weil jq-data.js dessen Quelltext enthält

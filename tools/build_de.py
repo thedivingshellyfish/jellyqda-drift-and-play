@@ -61,6 +61,8 @@ def main():
         if s.count(en) != 1:
             sys.exit(f"build_de.py: expected exactly one {en[:70]!r} in index.html, found {s.count(en)}")
         s = s.replace(en, de)
+    # the German page does not need the English lessons
+    s, n = re.subn(r'<script src="content/en/lektionen-[^"]+"></script>\n', "", s)
     # relative paths one folder up (not: #anchors, absolute URLs, data:, mailto:)
     s = re.sub(r'\b(href|src)="(?!#|[a-z]+:|/|\.\./)([^"]+)"', r'\1="../\2"', s)
     s = s.replace("<!-- jellyqda drift & play", "<!-- ERZEUGT von tools/build_de.py aus ../index.html – bitte dort ändern.\n     jellyqda drift & play", 1)

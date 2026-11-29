@@ -3,8 +3,10 @@
    It replaces the German names, blurbs, the glossary and the "simply put"
    texts of content/*.js. Keys are the ids of content/*.js, so the German
    files stay the single source for structure (ids, order, prerequisites).
-   Not yet translated: the lesson bodies and quizzes (they stay German on the
-   English page for now and show a hint; see js/views/skill.js). */
+   The lessons and quizzes are in content/en/lektionen-*.js, one file per
+   package; they register with JQC_EN_LESSON() below. A skill without an
+   English lesson stays German on the English page and shows a hint
+   (js/views/skill.js). */
 "use strict";
 
 var JQC_EN = {
@@ -406,6 +408,19 @@ var JQC_EN = {
     "jqF": "Translates a text and puts values into {0}, {1} …"
   }
 };
+
+// English lesson + quiz of one skill (content/en/lektionen-*.js). Same ids,
+// same structure, same answer positions as the German skill; checked by
+// tools/i18n_check.js. On the English page it replaces the German lesson
+// and marks the skill as translated (s.en).
+var JQC_EN_LESSONS = {};
+function JQC_EN_LESSON(id, en) {
+  JQC_EN_LESSONS[id] = en;
+  if (LANG !== "en") return;
+  var s = JQC.skills.filter(function (x) { return x.id === id; })[0];
+  if (!s) return;
+  s.lesson = en.lesson; s.quiz = en.quiz; s.en = true;
+}
 
 if (LANG === "en") (function () {
   var E = JQC_EN;

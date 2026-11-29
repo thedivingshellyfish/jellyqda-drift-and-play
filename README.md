@@ -74,10 +74,12 @@ interview.
   differs there is `TF("Noch {1} XP bis {2}", a, b)`.
 - **Content:** branches, skill names, the glossary, “simply put”, the explanations of words in the code
   and of the functions are in English in `content/en/inhalte.js`. The **lessons and quizzes** are being
-  translated skill by skill.
+  translated package by package (`content/en/lektionen-*.js`, same ids and the same answer positions
+  as the German ones); a skill without an English lesson shows its German lesson with a note.
 - **`de/index.html` is generated**, not edited by hand: after every change to `index.html`, run
   `python3 tools/build_de.py`.
-- **Check:** `node tools/i18n_check.js` lists every `T("…")` text without an English version.
+- **Check:** `node tools/i18n_check.js` lists every `T("…")` text without an English version and
+  compares every English lesson with the German one (steps, code blocks, source excerpts, quiz answers).
 
 ## Project structure
 
@@ -118,7 +120,8 @@ jellyqda-drift-and-play/
 │   ├── grundlagen.js          branches + lessons on Git, R, SQL, web, JS, regex, Shiny
 │   ├── jellyqda.js            lessons on jellyqda itself + glossary
 │   ├── einfach.js             “simply put”, explanations of words in code, functions in plain words
-│   └── en/inhalte.js          the same content in English (names, glossary, “simply put” …)
+│   └── en/                    English: inhalte.js (names, glossary, “simply put” …) and
+│                              lektionen-1-grundlagen.js … (lessons + quizzes, one file per package)
 ├── data/
 │   ├── jq-data.js             GENERATED from the jellyqda repository (do not edit by hand)
 │   └── JELLYQDA-LICENSE       licence of jellyqda (MIT), because jq-data.js contains its source code
