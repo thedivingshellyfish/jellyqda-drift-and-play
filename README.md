@@ -52,6 +52,7 @@ Auf GitHub Pages läuft die App ebenfalls: Repository → Settings → Pages →
 
 ```text
 jellyqda-drift-and-play/
+├── LICENSE                    MIT-Lizenz
 ├── index.html                 Seitengerüst: lädt alle CSS- und JS-Dateien in fester Reihenfolge
 ├── logo.svg                   Logo (Violett → Türkis → Limette), Tab-Icon
 ├── apple-touch-icon.png, icon-192.png, icon-512.png, manifest.webmanifest   App-Icon für den Home-Bildschirm
@@ -149,8 +150,17 @@ python3 tools/build_data.py ../jellyqda data/jq-data.js
 Das Skript liest Dateibaum, Quelltext, alle Funktionen mit roxygen-Titel, den Aufruf-Graph,
 die JS↔R-Brücke, die Tests und das SQL-Schema neu ein.
 
+## Mit KI-Unterstützung entwickelt
+
+jellyqda drift & play entsteht mit KI-Unterstützung – mit **Claude** (Anthropic) und
+**Mistral Vibe**. Ideen, Inhalte und Entscheidungen kommen von mir; Änderungen lese und teste
+ich, bevor ich sie übernehme. Commits mit KI-Beiträgen tragen eine `Co-Authored-By`-Zeile oder
+die KI als Autor; die erste Version und die Arbeit mit Mistral Vibe sind nicht einzeln
+gekennzeichnet – ab jetzt wird jeder KI-Beitrag genannt. Warum und wie:
+[Wie jellyqda entstanden ist](https://github.com/thedivingshellyfish/jellyqda/blob/main/README.de.md#wie-jellyqda-entstanden-ist).
+
 ## Lizenz
 
+- jellyqda drift & play steht unter der **MIT-Lizenz** (siehe [`LICENSE`](LICENSE)).
 - Der Inhalt von `data/jq-data.js` stammt aus [jellyqda](https://github.com/thedivingshellyfish/jellyqda)
-  und steht unter der MIT-Lizenz (siehe `data/JELLYQDA-LICENSE`).
-- Für den Rest dieses Projekts ist noch keine Lizenz festgelegt.
+  und steht ebenfalls unter der MIT-Lizenz (Lizenztext von jellyqda: `data/JELLYQDA-LICENSE`).
