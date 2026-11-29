@@ -38,10 +38,15 @@ python3 -m http.server 8000
 # dann im Browser: http://localhost:8000
 ```
 
-Alles läuft offline. Nur drei Dinge kommen aus dem Netz, wenn vorhanden: die Schriften (Google Fonts),
-für das SQL-Labor die Bibliothek [sql.js](https://github.com/sql-js/sql.js) und für die R-Konsole
-[webR](https://docs.r-wasm.org/webr/) (ca. 30 MB beim ersten Start).
-Ohne Netz gibt es Ersatzschriften; SQL-Labor und R-Konsole sagen dann Bescheid.
+Alles läuft offline, auch die Schriften liegen im Projekt (`fonts/`, OFL-Lizenz). Nur zwei Dinge
+kommen aus dem Netz, und nur wenn du sie öffnest: für das SQL-Labor die Bibliothek
+[sql.js](https://github.com/sql-js/sql.js) (jsDelivr bzw. Cloudflare cdnjs) und für die R-Konsole
+[webR](https://docs.r-wasm.org/webr/) (jsDelivr, ca. 30 MB beim ersten Start). Ohne Netz sagen
+SQL-Labor und R-Konsole Bescheid.
+
+**Datenschutz:** keine Cookies, kein Tracking; der Spielstand bleibt im `localStorage` des Browsers.
+Auf GitHub Pages speichert GitHub beim Aufruf aus Sicherheitsgründen die IP-Adresse. Der Hinweis
+steht auch in der App (Hilfe-Fenster, Punkt „Datenschutz“).
 
 Der Spielstand liegt nur im `localStorage` deines Browsers. Über das Disketten-Symbol oben rechts
 kannst du ihn als Text sichern und auf ein anderes Gerät übertragen.
@@ -53,10 +58,12 @@ Auf GitHub Pages läuft die App ebenfalls: Repository → Settings → Pages →
 ```text
 jellyqda-drift-and-play/
 ├── LICENSE                    MIT-Lizenz
+├── fonts/                     Schriften (Atkinson Hyperlegible, Bricolage Grotesque, JetBrains Mono; OFL)
 ├── index.html                 Seitengerüst: lädt alle CSS- und JS-Dateien in fester Reihenfolge
 ├── logo.svg                   Logo (Violett → Türkis → Limette), Tab-Icon
 ├── apple-touch-icon.png, icon-192.png, icon-512.png, manifest.webmanifest   App-Icon für den Home-Bildschirm
 ├── css/                       Aussehen, nach Bereichen getrennt (Reihenfolge = Kaskade)
+│   ├── 00-schriften.css               die mitgelieferten Schriften (statt Google Fonts)
 │   ├── 01-grundlagen-und-farben.css   Farb-Tokens für hell und dunkel, Schriften
 │   ├── …                              ein Bereich pro Datei (Kopfzeile, Lektion, Quallen, Riff …)
 │   ├── 17-extras.css                  Lernspiele

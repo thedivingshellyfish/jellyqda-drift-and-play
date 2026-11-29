@@ -34,7 +34,11 @@ function sheetHelp() {
     "<li><b>Code-Atlas</b>Alle Dateien, Funktionen, die JS↔R-Brücke und die Tests des Repositorys, mit echtem Quelltext.</li>" +
     "<li><b>Spielwiese</b>Spiele (Tägliche Strömung, Reise des Klicks, Bug-Jagd, Erklär-Werkstatt, Expedition, R-Konsole), Labore (Git, SQL, Regex, Offsets, Undo, Kappa …) und Training.</li>" +
     "<li><b>Tiefe und Muscheln</b>Mit jedem XP tauchst du tiefer (1 XP = 1,4 m). In jeder Zone warten neue Wesen. Für besondere Leistungen gibt es Muscheln für deine Sammlung.</li>" +
-    "<li><b>XP und Stufen</b>XP gibt es für Skills, verstandene Dateien, Labore, Training und Quallen. Deine Begleit-Qualle auf der Startseite wächst damit über 7 Stufen.</li></ul>");
+    "<li><b>XP und Stufen</b>XP gibt es für Skills, verstandene Dateien, Labore, Training und Quallen. Deine Begleit-Qualle auf der Startseite wächst damit über 7 Stufen.</li>" +
+    // Datenschutz: was die Seite speichert und wohin sie Verbindungen aufbaut
+    "<li id=\"datenschutz\"><b>Datenschutz</b>Keine Cookies, kein Tracking, keine Analyse. Dein Spielstand liegt nur im Speicher dieses Browsers (<code>localStorage</code>) und wird nie an einen Server geschickt. " +
+    "Die Seite liegt bei <a href=\"https://docs.github.com/de/pages/getting-started-with-github-pages/about-github-pages#data-collection\">GitHub Pages</a> (GitHub, Inc., USA): GitHub speichert beim Aufruf aus Sicherheitsgründen deine IP-Adresse – darauf haben wir keinen Einfluss (<a href=\"https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement\">Datenschutzerklärung von GitHub</a>). " +
+    "Die Schriften liegen im Projekt, es gibt keine Anfrage an Google. Nur wenn du das <strong>SQL-Labor</strong> oder die <strong>R-Konsole</strong> öffnest, lädt die Seite dafür Programmbibliotheken von jsDelivr bzw. Cloudflare (cdnjs); diese Anbieter sehen dabei deine IP-Adresse. Fragen: jellyqda {@} systemli.org</li></ul>");
 }
 function sheetSave() {
   openSheet("Fortschritt sichern", '<p class="small muted" style="margin-top:0">Dein Fortschritt liegt nur in diesem Browser. Kopiere ihn als Text, um ihn zu sichern oder auf ein anderes Gerät zu übertragen.</p>' +
