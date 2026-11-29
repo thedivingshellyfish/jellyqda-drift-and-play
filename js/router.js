@@ -54,6 +54,8 @@ try { var th = localStorage.getItem(KEY + "-theme"); if (th) document.documentEl
 function curTheme() { return document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
 function themeIcon() {
   var d = curTheme() === "dark";
+  // Browser-Leiste in der Farbe des gewählten Designs (index.html setzt sie sonst nach Systemeinstellung)
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", d ? "#0b1317" : "#eef2f4"); });
   themeBtn.classList.toggle("down", d);
   themeBtn.setAttribute("aria-label", d ? "Dunkel: die Qualle ist abgetaucht. Tippen zum Auftauchen (hell)" : "Hell: die Qualle ist aufgetaucht. Tippen zum Abtauchen (dunkel)");
   themeBtn.title = d ? "Auftauchen (hell)" : "Abtauchen (dunkel)";

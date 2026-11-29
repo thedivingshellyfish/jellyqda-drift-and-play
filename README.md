@@ -53,6 +53,8 @@ Auf GitHub Pages läuft die App ebenfalls: Repository → Settings → Pages →
 ```text
 jellyqda-drift-and-play/
 ├── index.html                 Seitengerüst: lädt alle CSS- und JS-Dateien in fester Reihenfolge
+├── logo.svg                   Logo (Violett → Türkis → Limette), Tab-Icon
+├── apple-touch-icon.png, icon-192.png, icon-512.png, manifest.webmanifest   App-Icon für den Home-Bildschirm
 ├── css/                       Aussehen, nach Bereichen getrennt (Reihenfolge = Kaskade)
 │   ├── 01-grundlagen-und-farben.css   Farb-Tokens für hell und dunkel, Schriften
 │   ├── …                              ein Bereich pro Datei (Kopfzeile, Lektion, Quallen, Riff …)
