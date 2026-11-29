@@ -14,10 +14,10 @@
 function depthOf(x) { return Math.round((x == null ? xp() : x) * 1.4); }
 
 var ZONES = [
-  { from: 0,    name: "Sonnenzone",       wesen: "fisch",   label: "ein Fischschwarm",  col: "#7fd6e8" },
-  { from: 200,  name: "Dämmerzone",       wesen: "kalmar",  label: "ein Kalmar",        col: "#2a7fb0" },
-  { from: 1000, name: "Mitternachtszone", wesen: "laterne", label: "ein Laternenfisch", col: "#123a66" },
-  { from: 3000, name: "Tiefsee",          wesen: "angler",  label: "der Anglerfisch",   col: "#060f22" }
+  { from: 0,    name: T("Sonnenzone"),       wesen: "fisch",   label: T("ein Fischschwarm"),  col: "#7fd6e8" },
+  { from: 200,  name: T("Dämmerzone"),       wesen: "kalmar",  label: T("ein Kalmar"),        col: "#2a7fb0" },
+  { from: 1000, name: T("Mitternachtszone"), wesen: "laterne", label: T("ein Laternenfisch"), col: "#123a66" },
+  { from: 3000, name: T("Tiefsee"),          wesen: "angler",  label: T("der Anglerfisch"),   col: "#060f22" }
 ];
 function zoneOf(d) { var z = 0; ZONES.forEach(function (Z, i) { if (d >= Z.from) z = i; }); return z; }
 
@@ -52,9 +52,9 @@ function depthGauge(d) {
   var pos = function (m) { return Math.min(100, Math.sqrt(Math.min(m, max) / max) * 100); };
   var bands = ZONES.map(function (Z, i) {
     var a = pos(Z.from), b = i + 1 < ZONES.length ? pos(ZONES[i + 1].from) : 100;
-    return '<div class="dz' + (i <= z ? " reached" : "") + '" style="left:' + a + "%;width:" + (b - a) + "%;background:" + Z.col + '" title="' + esc(Z.name + " ab " + Z.from + " m") + '"><span>' + esc(Z.name) + "</span></div>";
+    return '<div class="dz' + (i <= z ? " reached" : "") + '" style="left:' + a + "%;width:" + (b - a) + "%;background:" + Z.col + '" title="' + esc(Z.name + T(" ab ") + Z.from + " m") + '"><span>' + esc(Z.name) + "</span></div>";
   }).join("");
   var next = ZONES[z + 1];
   return '<div class="gauge"><div class="gauge-bar">' + bands + '<div class="gauge-mark" style="left:' + pos(d) + '%"><b>' + d + " m</b></div></div>" +
-    '<p class="small muted" style="margin:10px 0 0">Du bist in der <b>' + esc(ZONES[z].name) + "</b>. Hier lebt " + esc(ZONES[z].label) + "." + (next ? " Noch " + (next.from - d) + " m bis zur " + esc(next.name) + " (" + esc(next.label) + ")." : " Tiefer geht es nicht. Der Anglerfisch leuchtet für dich.") + "</p></div>";
+    T('<p class="small muted" style="margin:10px 0 0">Du bist in der <b>') + esc(ZONES[z].name) + T("</b>. Hier lebt ") + esc(ZONES[z].label) + "." + (next ? T(" Noch ") + (next.from - d) + T(" m bis zur ") + esc(next.name) + " (" + esc(next.label) + ")." : T(" Tiefer geht es nicht. Der Anglerfisch leuchtet für dich.")) + "</p></div>";
 }

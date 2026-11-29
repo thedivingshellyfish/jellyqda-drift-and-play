@@ -1,6 +1,10 @@
-<!-- jellyqda drift & play – jellyqda spielerisch lernen.
+<!-- jellyqda drift & play – jellyqda spielerisch lernen / learn jellyqda by playing.
      Aufbau: siehe README.md. Kein Build-Schritt: Diese Datei lädt alle CSS- und JS-Dateien
-     in fester Reihenfolge. Alle Skripte teilen sich einen gemeinsamen (globalen) Namensraum. -->
+     in fester Reihenfolge. Alle Skripte teilen sich einen gemeinsamen (globalen) Namensraum.
+     Zwei Sprachen wie in der ganzen jellyqda-Familie: Diese Datei ist die englische Seite,
+     de/index.html die deutsche. de/index.html wird aus dieser Datei erzeugt:
+     python3 tools/build_de.py (nach jeder Änderung hier ausführen). -->
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jellyqda Drift &amp; Play</title>
@@ -11,7 +15,7 @@
 <meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1317" media="(prefers-color-scheme: dark)">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="jellyqda drift &amp; play: jellyqda spielerisch lernen, mit Skill-Tree, Quallen-Aufzucht, Minispielen und Code-Atlas.">
+<meta name="description" content="jellyqda drift &amp; play: learn jellyqda by playing, with a skill tree, jellyfish raising, mini games and a code atlas.">
 <!-- Schriften liegen im Projekt (fonts/, css/00-schriften.css): keine Anfrage an Google Fonts -->
 <link rel="stylesheet" href="css/00-schriften.css">
 
@@ -34,11 +38,12 @@
 <link rel="stylesheet" href="css/16-logo-und-tauchknopf.css">
 <link rel="stylesheet" href="css/17-extras.css">
 <link rel="stylesheet" href="css/18-smartphone.css">
+<link rel="stylesheet" href="css/19-fusszeile-und-sprache.css">
 
 <header class="top">
   <div class="top-in">
     <div class="brand">
-      <a class="home" href="#start" aria-label="Startseite">
+      <a class="home" href="#start" aria-label="Start page">
         <svg viewBox="0 0 64 64" aria-hidden="true" class="logo">
           <defs>
             <linearGradient id="jq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#5ec8e5"/><stop offset="1" stop-color="#a9f838"/></linearGradient>
@@ -57,16 +62,18 @@
       </a>
       <span class="grow"></span>
       <div class="lvl" id="lvl"></div>
-      <button class="iconbtn" id="helpbtn" type="button" aria-label="So funktioniert JellyQuest" title="So funktioniert JellyQuest">
+      <button class="iconbtn" id="helpbtn" type="button" aria-label="How drift &amp; play works" title="How drift &amp; play works">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>
       </button>
-      <button class="iconbtn" id="infobtn" type="button" aria-label="Stand des Repositorys" title="Stand des Repositorys">
+      <button class="iconbtn" id="infobtn" type="button" aria-label="State of the repository" title="State of the repository">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 3-4 3.4-10.2 5.6"/></svg>
       </button>
-      <button class="iconbtn" id="savebtn" type="button" aria-label="Fortschritt sichern" title="Fortschritt sichern">
+      <button class="iconbtn" id="savebtn" type="button" aria-label="Save progress" title="Save progress">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
       </button>
-      <button class="iconbtn" id="themebtn" type="button" aria-label="Hell oder dunkel umschalten">
+      <!-- Sprache: zur gleichen Ansicht in der anderen Sprache (js/core/08-rahmen.js hängt den #hash an) -->
+      <a class="iconbtn langbtn" id="langbtn" href="de/" hreflang="de" lang="de" aria-label="Deutsche Version" title="Deutsche Version">DE</a>
+      <button class="iconbtn" id="themebtn" type="button" aria-label="Switch between light and dark">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <rect class="tw" x="2" y="2" width="60" height="60" rx="16"/>
           <g class="tbubs"><circle cx="14" cy="50" r="2.4"/><circle cx="50" cy="44" r="1.8"/><circle cx="46" cy="56" r="1.5"/></g>
@@ -78,24 +85,31 @@
         </svg>
       </button>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Bereiche">
+    <nav class="tabs" id="tabs" aria-label="Areas">
       <a href="#start" data-t="start">Start</a>
-      <a href="#baum" data-t="baum">Skill-Riff</a>
-      <a href="#quallen" data-t="quallen">Quallen <b class="nbadge" id="hbadge" hidden></b></a>
-      <a href="#atlas" data-t="atlas">Code-Atlas</a>
-      <a href="#spiel" data-t="spiel">Spielwiese</a>
-      <a href="#glossar" data-t="glossar">Glossar</a>
+      <a href="#baum" data-t="baum">Skill reef</a>
+      <a href="#quallen" data-t="quallen">Jellyfish <b class="nbadge" id="hbadge" hidden></b></a>
+      <a href="#atlas" data-t="atlas">Code atlas</a>
+      <a href="#spiel" data-t="spiel">Playground</a>
+      <a href="#glossar" data-t="glossar">Glossary</a>
     </nav>
   </div>
 </header>
-<nav class="bnav" id="bnav" aria-label="Hauptbereiche"><a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#baum" data-t="baum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3.5 2v4L12 11 8.5 9V5zM6 13l3.5 2v4L6 21l-3.5-2v-4zM18 13l3.5 2v4L18 21l-3.5-2v-4z"/></svg><span>Skills</span></a><a href="#quallen" data-t="quallen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 7 0 0 1 16 0z"/><path d="M7 12c0 4-1 5-1 8M12 12c0 4 1 5 0 8M17 12c0 4 1 5 1 8"/></svg><span>Quallen</span><b class="nbadge" id="hbadge2" hidden></b></a><a href="#atlas" data-t="atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg><span>Atlas</span></a><a href="#spiel" data-t="spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".8" fill="currentColor"/></svg><span>Spiel</span></a><a href="#glossar" data-t="glossar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span>Glossar</span></a></nav>
-<main id="app"><div class="panel">jellyqda drift &amp; play wird geladen …</div></main>
+<nav class="bnav" id="bnav" aria-label="Main areas"><a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#baum" data-t="baum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3.5 2v4L12 11 8.5 9V5zM6 13l3.5 2v4L6 21l-3.5-2v-4zM18 13l3.5 2v4L18 21l-3.5-2v-4z"/></svg><span>Skills</span></a><a href="#quallen" data-t="quallen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 7 0 0 1 16 0z"/><path d="M7 12c0 4-1 5-1 8M12 12c0 4 1 5 0 8M17 12c0 4 1 5 1 8"/></svg><span>Jellyfish</span><b class="nbadge" id="hbadge2" hidden></b></a><a href="#atlas" data-t="atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg><span>Atlas</span></a><a href="#spiel" data-t="spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".8" fill="currentColor"/></svg><span>Play</span></a><a href="#glossar" data-t="glossar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span>Glossary</span></a></nav>
+<main id="app"><div class="panel">jellyqda drift &amp; play is loading …</div></main>
+<!-- Fußzeile wie bei Assistenz und Converter -->
+<footer class="foot">jellyqda is free (MIT) and runs fully offline · <a href="https://thedivingshellyfish.github.io/jellyqda/">Project website</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-converter/">Converter</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-assistant/">Assistant</a> · <a href="https://github.com/thedivingshellyfish/jellyqda-drift-and-play">drift &amp; play on GitHub</a> · <button type="button" class="linkbtn" id="privbtn">Privacy</button> · <a class="langlink" href="de/" hreflang="de" lang="de">Deutsch</a></footer>
+
+<!-- 0. Sprache: T() und die englischen Texte (vor allem anderen) -->
+<script src="js/core/00-sprache.js"></script>
+<script src="js/core/00-en.js"></script>
 
 <!-- 1. Daten und Inhalte -->
 <script src="data/jq-data.js"></script>
 <script src="content/grundlagen.js"></script>
 <script src="content/jellyqda.js"></script>
 <script src="content/einfach.js"></script>
+<script src="content/en/inhalte.js"></script>
 
 <!-- 2. Kern -->
 <script src="js/core/01-helfer.js"></script>

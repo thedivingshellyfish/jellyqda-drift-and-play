@@ -30,7 +30,7 @@ function xp() {
   if (window.JQGAMES) x += JQGAMES.xp();
   return x;
 }
-var LEVELS = [[0, "Planula"], [100, "Polyp"], [300, "Strobila"], [600, "Ephyra"], [1000, "Junge Meduse"], [1600, "Meduse"], [2400, "Tiefsee-Meduse"]];
+var LEVELS = [[0, "Planula"], [100, "Polyp"], [300, "Strobila"], [600, "Ephyra"], [1000, T("Junge Meduse")], [1600, T("Meduse")], [2400, T("Tiefsee-Meduse")]];
 function level(x) {
   var i = 0; while (i + 1 < LEVELS.length && x >= LEVELS[i + 1][0]) i++;
   var lo = LEVELS[i][0], hi = LEVELS[i + 1] ? LEVELS[i + 1][0] : lo + 1000;
@@ -41,9 +41,9 @@ function updateLevel() {
   var hb = document.getElementById("hbadge"), hn = window.JQGAMES ? JQGAMES.hungryCount() : 0;
   if (hb) { hb.textContent = hn; hb.hidden = !hn; }
   var hb2 = document.getElementById("hbadge2"); if (hb2) { hb2.textContent = hn; hb2.hidden = !hn; }
-  document.getElementById("lvl").innerHTML = '<span title="Stufe ' + L.n + '"><b>' + esc(L.name) + "</b> · " + x + ' XP' + (window.depthOf ? " · " + depthOf(x) + " m" : "") + '</span><span class="bar"><i style="width:' + Math.round(L.frac * 100) + '%"></i></span>';
+  document.getElementById("lvl").innerHTML = T('<span title="Stufe ') + L.n + '"><b>' + esc(L.name) + "</b> · " + x + ' XP' + (window.depthOf ? " · " + depthOf(x) + " m" : "") + '</span><span class="bar"><i style="width:' + Math.round(L.frac * 100) + '%"></i></span>';
 }
-function markLab(id) { if (!S.labs[id]) { S.labs[id] = 1; touch(); save(); toast("Labor geschafft: +15 XP"); } }
+function markLab(id) { if (!S.labs[id]) { S.labs[id] = 1; touch(); save(); toast(T("Labor geschafft: +15 XP")); } }
 window.JQLW = { markLab: markLab, esc: esc, highlight: null, codeBlock: null, toast: toast, data: D };
 JQLW.api = { S: function () { return S; }, save: save, view: function (h, t) { return view(h, t); }, esc: esc, inline: function (x) { return inline(x); },
   codeBlock: function (o) { return codeBlock(o); }, highlightLines: function (a, b, c) { return highlightLines(a, b, c); }, fnByName: fnByName, FNS: FNS, ID_FN: ID_FN,

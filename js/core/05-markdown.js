@@ -31,13 +31,13 @@ function embedFn(name, max) {
   var L = srcLines(f.file); if (!L) return "";
   var end = Math.min(f.end, f.line + (max || 40) - 1);
   var more = f.end - end;
-  var cap = '<a href="#fn-' + f.id + '">' + esc(f.name) + '</a><span><a href="#datei-' + FILE_SLUG[f.file] + "-L" + f.line + '">' + esc(f.file) + ":" + f.line + "</a>" + (more > 0 ? " · " + more + " Zeilen mehr" : "") + "</span>";
+  var cap = '<a href="#fn-' + f.id + '">' + esc(f.name) + '</a><span><a href="#datei-' + FILE_SLUG[f.file] + "-L" + f.line + '">' + esc(f.file) + ":" + f.line + "</a>" + (more > 0 ? " · " + more + T(" Zeilen mehr") : "") + "</span>";
   return codeBlock({ code: L.slice(f.line - 1, end).join("\n"), lang: langOf(f.file), start: f.line, cap: cap });
 }
 function embedSrc(p, anchor, n) {
-  var L = srcLines(p); if (!L) return '<p class="muted small">(Quelltext von ' + esc(p) + " nicht eingebettet)</p>";
+  var L = srcLines(p); if (!L) return T('<p class="muted small">(Quelltext von ') + esc(p) + T(" nicht eingebettet)</p>");
   var i = 0; while (i < L.length && L[i].indexOf(anchor) < 0) i++;
-  if (i >= L.length) return '<p class="muted small">(Stelle „' + esc(anchor) + "“ in " + esc(p) + " nicht gefunden – der Code hat sich vermutlich geändert)</p>";
+  if (i >= L.length) return T('<p class="muted small">(Stelle „') + esc(anchor) + T("“ in ") + esc(p) + T(" nicht gefunden – der Code hat sich vermutlich geändert)</p>");
   var cap = '<span>' + esc(base(p)) + '</span><a href="#datei-' + FILE_SLUG[p] + "-L" + (i + 1) + '">' + esc(p) + ":" + (i + 1) + "</a>";
   return codeBlock({ code: L.slice(i, i + (n || 8)).join("\n"), lang: langOf(p), start: i + 1, cap: cap });
 }

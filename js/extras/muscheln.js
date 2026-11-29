@@ -18,25 +18,25 @@ function streak() { return window.dailyStreak ? dailyStreak() : 0; }
 
 // [id, Name, Beschreibung, Bedingung, Form (0-3), Farbe]
 var BADGES = [
-  ["erster-skill", "Erster Tauchgang", "Deinen ersten Skill bestanden.", function () { return nPassed() >= 1; }, 0, "#f6bd60"],
-  ["fuenf-skills", "Riff-Entdeckerin", "5 Skills bestanden.", function () { return nPassed() >= 5; }, 1, "#f28482"],
-  ["zweig", "Ganzer Korallenast", "Einen ganzen Zweig im Skill-Riff bestanden.", branchDone, 2, "#84a59d"],
-  ["alle-skills", "Herrin des Riffs", "Alle Skills bestanden.", function () { return nPassed() === SKILLS.length; }, 3, "#ffd166"],
-  ["geschluepft", "Es schlüpft!", "Das erste Ei ausgebrütet.", function () { return Object.keys(jellies()).length >= 1; }, 0, "#cdb4db"],
-  ["meduse", "Erste Meduse", "Eine Qualle ganz großgezogen.", function () { return nGrown() >= 1; }, 1, "#a2d2ff"],
-  ["zehn-medusen", "Quallen-Schwarm", "10 Quallen großgezogen.", function () { return nGrown() >= 10; }, 2, "#bde0fe"],
-  ["kopf", "Aus dem Kopf", "Eine Qualle mit Code aus dem Gedächtnis gefüttert.", function () { var j = jellies(); return Object.keys(j).some(function (k) { return (j[k].xp || 0) >= 10; }); }, 3, "#ffafcc"],
-  ["labore", "Laborratte", "Alle 9 Labore geschafft.", function () { return Object.keys(S.labs).length >= 9; }, 1, "#90be6d"],
-  ["undo", "Undo-Meisterin", "Skill „Undo“ bestanden und das Undo-Labor geschafft.", function () { return isPassed("k-undo") && S.labs.undo; }, 2, "#43aa8b"],
-  ["bugs", "Bug-Jägerin", "5 Fehler in der Bug-Jagd gefunden.", function () { return (S.bugs || 0) >= 5; }, 0, "#e76f51"],
-  ["stroemung", "Mit der Strömung", "7 Tage hintereinander die tägliche Strömung geschafft.", function () { return streak() >= 7; }, 3, "#4cc9f0"],
-  ["erklaeren", "Gute Erklärerin", "5 Funktionen in der Erklär-Werkstatt gut erklärt.", function () { var e = S.explain || {}; return Object.keys(e).filter(function (k) { return e[k] >= 0.6; }).length >= 5; }, 1, "#b8c0ff"],
-  ["reise", "Reise des Klicks", "Den Weg eines Klicks von der Maus bis zur Datenbank verfolgt.", function () { return !!S.journey; }, 2, "#ffc8dd"],
-  ["expedition", "Expedition beendet", "Ein ganzes Interview mit jellyqda ausgewertet.", function () { return !!(S.expedition && S.expedition.done); }, 3, "#f4a261"],
-  ["r", "Erstes R im Browser", "In der R-Konsole echten R-Code ausgeführt.", function () { return (S.rRuns || 0) >= 1; }, 0, "#8ecae6"],
-  ["dateien", "Kartografin", "20 R-Dateien als verstanden markiert.", function () { return R_FILES.filter(function (f) { return S.files[f.path]; }).length >= 20; }, 1, "#ccd5ae"],
-  ["schwarm", "Goldener Schwarm", "Alle Quallen einer R-Datei großgezogen.", function () { return R_FILES.some(function (f) { return window.swarmComplete && swarmComplete(f.path); }); }, 2, "#f3c84b"],
-  ["tiefsee", "Tiefseetaucherin", "3000 m Tiefe erreicht.", function () { return depthOf() >= 3000; }, 3, "#3a0ca3"]
+  ["erster-skill", T("Erster Tauchgang"), T("Deinen ersten Skill bestanden."), function () { return nPassed() >= 1; }, 0, "#f6bd60"],
+  ["fuenf-skills", T("Riff-Entdeckerin"), T("5 Skills bestanden."), function () { return nPassed() >= 5; }, 1, "#f28482"],
+  ["zweig", T("Ganzer Korallenast"), T("Einen ganzen Zweig im Skill-Riff bestanden."), branchDone, 2, "#84a59d"],
+  ["alle-skills", T("Herrin des Riffs"), T("Alle Skills bestanden."), function () { return nPassed() === SKILLS.length; }, 3, "#ffd166"],
+  ["geschluepft", T("Es schlüpft!"), T("Das erste Ei ausgebrütet."), function () { return Object.keys(jellies()).length >= 1; }, 0, "#cdb4db"],
+  ["meduse", T("Erste Meduse"), T("Eine Qualle ganz großgezogen."), function () { return nGrown() >= 1; }, 1, "#a2d2ff"],
+  ["zehn-medusen", T("Quallen-Schwarm"), T("10 Quallen großgezogen."), function () { return nGrown() >= 10; }, 2, "#bde0fe"],
+  ["kopf", T("Aus dem Kopf"), T("Eine Qualle mit Code aus dem Gedächtnis gefüttert."), function () { var j = jellies(); return Object.keys(j).some(function (k) { return (j[k].xp || 0) >= 10; }); }, 3, "#ffafcc"],
+  ["labore", T("Laborratte"), T("Alle 9 Labore geschafft."), function () { return Object.keys(S.labs).length >= 9; }, 1, "#90be6d"],
+  ["undo", T("Undo-Meisterin"), T("Skill „Undo“ bestanden und das Undo-Labor geschafft."), function () { return isPassed("k-undo") && S.labs.undo; }, 2, "#43aa8b"],
+  ["bugs", T("Bug-Jägerin"), T("5 Fehler in der Bug-Jagd gefunden."), function () { return (S.bugs || 0) >= 5; }, 0, "#e76f51"],
+  ["stroemung", T("Mit der Strömung"), T("7 Tage hintereinander die tägliche Strömung geschafft."), function () { return streak() >= 7; }, 3, "#4cc9f0"],
+  ["erklaeren", T("Gute Erklärerin"), T("5 Funktionen in der Erklär-Werkstatt gut erklärt."), function () { var e = S.explain || {}; return Object.keys(e).filter(function (k) { return e[k] >= 0.6; }).length >= 5; }, 1, "#b8c0ff"],
+  ["reise", T("Reise des Klicks"), T("Den Weg eines Klicks von der Maus bis zur Datenbank verfolgt."), function () { return !!S.journey; }, 2, "#ffc8dd"],
+  ["expedition", T("Expedition beendet"), T("Ein ganzes Interview mit jellyqda ausgewertet."), function () { return !!((S.expedition && S.expedition.done) || (S.expeditionEn && S.expeditionEn.done)); }, 3, "#f4a261"],
+  ["r", T("Erstes R im Browser"), T("In der R-Konsole echten R-Code ausgeführt."), function () { return (S.rRuns || 0) >= 1; }, 0, "#8ecae6"],
+  ["dateien", T("Kartografin"), T("20 R-Dateien als verstanden markiert."), function () { return R_FILES.filter(function (f) { return S.files[f.path]; }).length >= 20; }, 1, "#ccd5ae"],
+  ["schwarm", T("Goldener Schwarm"), T("Alle Quallen einer R-Datei großgezogen."), function () { return R_FILES.some(function (f) { return window.swarmComplete && swarmComplete(f.path); }); }, 2, "#f3c84b"],
+  ["tiefsee", T("Tiefseetaucherin"), T("3000 m Tiefe erreicht."), function () { return depthOf() >= 3000; }, 3, "#3a0ca3"]
 ];
 
 // Muschel-Formen: Jakobsmuschel, Schnecke, Herzmuschel, Seestern
@@ -68,7 +68,7 @@ function checkBadges() {
 }
 function shellToast(b) {
   var t = document.createElement("div"); t.className = "shelltoast"; t.setAttribute("role", "status");
-  t.innerHTML = shellSvg(b[4], b[5], 44, true) + "<div><b>Neue Muschel: " + esc(b[1]) + "</b><span>" + esc(b[2]) + "</span></div>";
+  t.innerHTML = shellSvg(b[4], b[5], 44, true) + T("<div><b>Neue Muschel: ") + esc(b[1]) + "</b><span>" + esc(b[2]) + "</span></div>";
   document.body.appendChild(t);
   setTimeout(function () { t.classList.add("out"); }, 3600);
   setTimeout(function () { t.remove(); }, 4200);
@@ -78,6 +78,6 @@ function shellToast(b) {
 function badgeShelf() {
   S.badges = S.badges || {};
   var n = BADGES.filter(function (b) { return S.badges[b[0]]; }).length;
-  return '<div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:19px">Muschelsammlung</h2><span class="small muted">' + n + " / " + BADGES.length + '</span></div><div class="shelf">' +
+  return T('<div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:19px">Muschelsammlung</h2><span class="small muted">') + n + " / " + BADGES.length + '</span></div><div class="shelf">' +
     BADGES.map(function (b) { var got = !!S.badges[b[0]]; return '<div class="shell' + (got ? " got" : "") + '" tabindex="0" title="' + esc(b[1] + ": " + b[2]) + '">' + shellSvg(b[4], b[5], 40, got) + "<span>" + esc(got ? b[1] : "?") + "</span></div>"; }).join("") + "</div>";
 }

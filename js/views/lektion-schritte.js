@@ -26,15 +26,15 @@ function lessonSteps(s) {
 }
 function checkQ(host, q, done) {
   var idx = shuffle(q.o.map(function (_, k) { return k; }));
-  host.innerHTML = '<div class="eyebrow">Kurzer Check: Hast du es verstanden?</div><p class="q" style="margin:6px 0 10px">' + inline(q.q) + "</p>" + (q.code ? codeBlock({ code: q.code, lang: q.lang || "r", nums: false }) : "") +
+  host.innerHTML = T('<div class="eyebrow">Kurzer Check: Hast du es verstanden?</div><p class="q" style="margin:6px 0 10px">') + inline(q.q) + "</p>" + (q.code ? codeBlock({ code: q.code, lang: q.lang || "r", nums: false }) : "") +
     '<div class="opts">' + idx.map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + inline(q.o[k]) + "</button>"; }).join("") + '</div><div class="fb"></div>';
   host.querySelectorAll(".opt").forEach(function (b) {
     b.onclick = function () {
       var ok = +b.dataset.k === q.a;
-      if (!ok) { b.classList.add("wrong"); b.disabled = true; host.querySelector(".fb").innerHTML = '<div class="why"><b class="check no">Noch nicht.</b> Lies den Schritt darüber noch einmal und versuch es erneut.</div>'; return; }
+      if (!ok) { b.classList.add("wrong"); b.disabled = true; host.querySelector(".fb").innerHTML = T('<div class="why"><b class="check no">Noch nicht.</b> Lies den Schritt darüber noch einmal und versuch es erneut.</div>'); return; }
       host.querySelectorAll(".opt").forEach(function (x) { x.disabled = true; });
       b.classList.add("right");
-      host.querySelector(".fb").innerHTML = '<div class="why"><b class="check ok">Richtig!</b> ' + (q.w ? inline(q.w) : "") + "</div>";
+      host.querySelector(".fb").innerHTML = T('<div class="why"><b class="check ok">Richtig!</b> ') + (q.w ? inline(q.w) : "") + "</div>";
       done();
     };
   });
@@ -47,19 +47,19 @@ function initSteps(host, s) {
   var shown = Math.max(1, Math.min(steps.length, S.step[s.id] || 1)), all = false, checked = {};
   for (var k = 0; k < shown - 1; k++) checked[k] = true;
   function draw() {
-    var n = all ? steps.length : shown, html = '<div class="steps-head"><div class="eyebrow">Schritt ' + Math.min(n, steps.length) + " von " + steps.length + '</div><div class="meter" style="flex:1;max-width:260px"><i style="width:' + (n / steps.length * 100) + '%;background:var(--accent)"></i></div><button type="button" class="btn small ghost" id="allbtn">' + (all ? "Schritt für Schritt" : "Alles auf einmal zeigen") + "</button></div>";
+    var n = all ? steps.length : shown, html = T('<div class="steps-head"><div class="eyebrow">Schritt ') + Math.min(n, steps.length) + T(" von ") + steps.length + '</div><div class="meter" style="flex:1;max-width:260px"><i style="width:' + (n / steps.length * 100) + '%;background:var(--accent)"></i></div><button type="button" class="btn small ghost" id="allbtn">' + (all ? T("Schritt für Schritt") : T("Alles auf einmal zeigen")) + "</button></div>";
     for (var i = 0; i < n; i++) {
       html += '<section class="step' + (i === n - 1 && !all ? " cur" : "") + '"><div class="stepno">' + (i + 1) + "</div><div class='stepbody'>" + steps[i] + "</div></section>";
       if (!all && checkAt[i] && i < n) html += '<div class="stepcheck" data-c="' + i + '"></div>';
     }
     var last = n - 1, needCheck = !all && checkAt[last] && !checked[last];
-    if (!all) html += n < steps.length ? '<div class="row" style="margin-top:6px"><button class="btn primary" type="button" id="nextstep"' + (needCheck ? " disabled" : "") + ">Verstanden, weiter (Schritt " + (n + 1) + ")</button>" + (needCheck ? '<span class="small muted">Beantworte erst den Check.</span>' : "") + "</div>"
-      : '<div class="why" style="margin-top:8px"><b class="check ok">Alle Schritte geschafft.</b> Jetzt kannst du die Prüfung unten machen.' + (needCheck ? " (Vorher noch den letzten Check beantworten.)" : "") + "</div>";
+    if (!all) html += n < steps.length ? '<div class="row" style="margin-top:6px"><button class="btn primary" type="button" id="nextstep"' + (needCheck ? " disabled" : "") + T(">Verstanden, weiter (Schritt ") + (n + 1) + ")</button>" + (needCheck ? T('<span class="small muted">Beantworte erst den Check.</span>') : "") + "</div>"
+      : T('<div class="why" style="margin-top:8px"><b class="check ok">Alle Schritte geschafft.</b> Jetzt kannst du die Prüfung unten machen.') + (needCheck ? T(" (Vorher noch den letzten Check beantworten.)") : "") + "</div>";
     host.innerHTML = html;
     glossify(host);
     host.querySelectorAll(".stepcheck").forEach(function (c) {
       var k = +c.dataset.c;
-      if (checked[k]) { c.innerHTML = '<div class="small check ok">✓ Check bestanden</div>'; return; }
+      if (checked[k]) { c.innerHTML = T('<div class="small check ok">✓ Check bestanden</div>'); return; }
       checkQ(c, checkAt[k], function () { checked[k] = true; var b = host.querySelector("#nextstep"); if (b) { b.disabled = false; var sp = b.nextElementSibling; if (sp) sp.remove(); b.focus(); } });
     });
     var nb = host.querySelector("#nextstep");
@@ -90,8 +90,8 @@ function glossify(root) {
 // Erklär-Popover für Wörter im Code und Glossar-Begriffe
 var pop = null;
 function explain(key) {
-  if (key.indexOf("gl:") === 0) { var g = C.glossary.filter(function (x) { return x[0] === key.slice(3); })[0]; return g ? ["Begriff: " + g[0], g[1]] : null; }
-  if (key.indexOf("col:") === 0) { var parts = key.slice(4).split("."); return [key.slice(4), "`" + key.slice(4) + "` heißt: die Spalte **" + parts[1] + "** aus der Tabelle mit dem Spitznamen **" + parts[0] + "**. Den Spitznamen hat die Tabelle nach FROM oder JOIN bekommen, z. B. `FROM codings c` oder `JOIN sources s`."]; }
+  if (key.indexOf("gl:") === 0) { var g = C.glossary.filter(function (x) { return x[0] === key.slice(3); })[0]; return g ? [T("Begriff: ") + g[0], g[1]] : null; }
+  if (key.indexOf("col:") === 0) { var parts = key.slice(4).split("."); return [key.slice(4), "`" + key.slice(4) + T("` heißt: die Spalte **") + parts[1] + T("** aus der Tabelle mit dem Spitznamen **") + parts[0] + T("**. Den Spitznamen hat die Tabelle nach FROM oder JOIN bekommen, z. B. `FROM codings c` oder `JOIN sources s`.")]; }
   var w = (C.words || {})[key]; return w ? [key, w] : null;
 }
 document.addEventListener("click", function (e) {

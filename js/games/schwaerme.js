@@ -23,8 +23,8 @@ function swarmsHtml() {
     return { p: p, n: fs.length, grown: grown, done: grown === fs.length };
   }).sort(function (a, b) { return (b.grown / b.n) - (a.grown / a.n); });
   if (!list.length) return "";
-  return '<section class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:19px">Schwärme</h2><span class="small muted">Alle Quallen einer Datei groß = goldener Schwarm</span></div><div class="swarms">' +
+  return T('<section class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:19px">Schwärme</h2><span class="small muted">Alle Quallen einer Datei groß = goldener Schwarm</span></div><div class="swarms">') +
     list.map(function (s) {
-      return '<a class="swarm' + (s.done ? " done" : "") + '" href="#datei-' + FILE_SLUG[s.p] + '"><b>' + esc(s.p.replace("R/", "")) + '</b><span class="small muted">' + s.grown + " / " + s.n + (s.done ? " · leuchtet ✦" : "") + '</span><div class="meter" style="height:5px"><i style="width:' + (s.grown / s.n * 100) + "%;background:" + (s.done ? "#f3c84b" : "var(--accent)") + '"></i></div></a>';
+      return '<a class="swarm' + (s.done ? " done" : "") + '" href="#datei-' + FILE_SLUG[s.p] + '"><b>' + esc(s.p.replace("R/", "")) + '</b><span class="small muted">' + s.grown + " / " + s.n + (s.done ? T(" · leuchtet ✦") : "") + '</span><div class="meter" style="height:5px"><i style="width:' + (s.grown / s.n * 100) + "%;background:" + (s.done ? "#f3c84b" : "var(--accent)") + '"></i></div></a>';
     }).join("") + "</div></section>";
 }

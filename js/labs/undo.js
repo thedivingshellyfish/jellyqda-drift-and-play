@@ -35,48 +35,48 @@ LABS.undo = function (host) {
   function ev(id) { return events.filter(function (e) { return e.id === id; })[0]; }
   var acts = {
     add: function () {
-      if (!db.codes.length) return "Es gibt keinen Code mehr. Mach erst etwas rückgängig.";
+      if (!db.codes.length) return T("Es gibt keinen Code mehr. Mach erst etwas rückgängig.");
       var code = db.codes[Math.floor(Math.random() * db.codes.length)], s = 1 + Math.floor(Math.random() * 400), row = { id: nid.codings++, code_id: code.id, start: s, end: s + 10 + Math.floor(Math.random() * 60) };
-      db.codings.push(row); log("coding_add", "Coding hinzugefügt: '" + code.label + "' (Zeichen " + row.start + "-" + row.end + ")", [{ table: "codings", before: [], after: [Object.assign({}, row)] }]);
+      db.codings.push(row); log("coding_add", T("Coding hinzugefügt: '") + code.label + T("' (Zeichen ") + row.start + "-" + row.end + ")", [{ table: "codings", before: [], after: [Object.assign({}, row)] }]);
     },
     del: function () {
-      var row = db.codings[db.codings.length - 1]; if (!row) return "Kein Coding zum Löschen da.";
-      var before = [Object.assign({}, row)]; db.codings.pop(); log("coding_delete", "Coding gelöscht: id " + row.id, [{ table: "codings", before: before, after: [] }]);
+      var row = db.codings[db.codings.length - 1]; if (!row) return T("Kein Coding zum Löschen da.");
+      var before = [Object.assign({}, row)]; db.codings.pop(); log("coding_delete", T("Coding gelöscht: id ") + row.id, [{ table: "codings", before: before, after: [] }]);
     },
     ren: function () {
-      var c = db.codes[0]; if (!c) return "Kein Code da.";
-      var before = rows("codes", [c.id]); c.label = c.label === "Motivation" ? "Antrieb" : "Motivation";
-      log("code_rename", "Code umbenannt: '" + before[0].label + "' → '" + c.label + "'", [{ table: "codes", before: before, after: rows("codes", [c.id]) }]);
+      var c = db.codes[0]; if (!c) return T("Kein Code da.");
+      var before = rows("codes", [c.id]); c.label = c.label === "Motivation" ? T("Antrieb") : "Motivation";
+      log("code_rename", T("Code umbenannt: '") + before[0].label + "' → '" + c.label + "'", [{ table: "codes", before: before, after: rows("codes", [c.id]) }]);
     },
     delcode: function () {
-      var c = db.codes[db.codes.length - 1]; if (!c) return "Kein Code da.";
+      var c = db.codes[db.codes.length - 1]; if (!c) return T("Kein Code da.");
       var cids = db.codings.filter(function (x) { return x.code_id === c.id; }).map(function (x) { return x.id; });
       var b1 = rows("codes", [c.id]), b2 = rows("codings", cids);
       db.codes = db.codes.filter(function (x) { return x.id !== c.id; }); db.codings = db.codings.filter(function (x) { return x.code_id !== c.id; });
-      log("code_delete", "Code gelöscht: '" + c.label + "' mit " + cids.length + " Codings", [{ table: "codes", before: b1, after: [] }, { table: "codings", before: b2, after: [] }]);
+      log("code_delete", T("Code gelöscht: '") + c.label + T("' mit ") + cids.length + " Codings", [{ table: "codes", before: b1, after: [] }, { table: "codings", before: b2, after: [] }]);
     },
     undo: function () {
-      var h = hist(); if (!h.undo.length) return "Nichts zum Rückgängigmachen.";
+      var h = hist(); if (!h.undo.length) return T("Nichts zum Rückgängigmachen.");
       var e = ev(h.undo[h.undo.length - 1]); apply(e.details.changes, "before"); did.undo = 1;
-      log("undo", "Rückgängig: " + e.details.desc, null, { undid_event_id: e.id });
+      log("undo", T("Rückgängig: ") + e.details.desc, null, { undid_event_id: e.id });
     },
     redo: function () {
-      var h = hist(); if (!h.redo.length) return "Nichts zum Wiederholen.";
+      var h = hist(); if (!h.redo.length) return T("Nichts zum Wiederholen.");
       var e = ev(h.redo[h.redo.length - 1]); apply(e.details.changes, "after"); did.redo = 1;
-      log("redo", "Wiederholt: " + e.details.desc, null, { redid_event_id: e.id });
+      log("redo", T("Wiederholt: ") + e.details.desc, null, { redid_event_id: e.id });
     },
     reset: function () { reset(); }
   };
-  host.innerHTML = '<div class="lab"><h3>Undo-Labor</h3><p class="hint">Eine Mini-Datenbank mit zwei Tabellen. Jede Aktion schreibt ein Event mit Vorher/Nachher-Schnappschuss. Die Stapel werden – wie in <code>.history_state()</code> – bei jedem Schritt aus den Events neu berechnet. Aufgabe: Mach etwas rückgängig und dann wieder.</p>' +
-    '<div class="row"><button class="btn small" data-a="add" type="button">Coding hinzufügen</button><button class="btn small" data-a="del" type="button">Letztes Coding löschen</button><button class="btn small" data-a="ren" type="button">Code 1 umbenennen</button><button class="btn small" data-a="delcode" type="button">Letzten Code löschen (mit Codings)</button></div>' +
-    '<div class="row" style="margin-top:8px"><button class="btn primary small" data-a="undo" type="button">↶ Rückgängig</button><button class="btn primary small" data-a="redo" type="button">↷ Wiederholen</button><button class="btn small ghost" data-a="reset" type="button">Neu anfangen</button><span class="small muted" id="umsg"></span></div>' +
-    '<div class="labsplit" style="margin-top:12px"><div class="stack" style="gap:10px"><div><div class="eyebrow">Tabelle codes</div><div id="ucodes"></div></div><div><div class="eyebrow">Tabelle codings</div><div id="ucod"></div></div><div><div class="eyebrow">Stapel (berechnet)</div><div id="ust" class="small"></div></div></div><div><div class="eyebrow">Tabelle events (Audit-Trail)</div><div id="uev" style="max-height:420px;overflow:auto"></div></div></div></div>';
-  function tbl(rs, cols) { return '<div class="scroll-x"><table class="t"><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" + (rs.length ? rs.map(function (r) { return "<tr>" + cols.map(function (c) { return "<td>" + esc(r[c]) + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + cols.length + '" class="muted small">leer</td></tr>') + "</tbody></table></div>"; }
+  host.innerHTML = T('<div class="lab"><h3>Undo-Labor</h3><p class="hint">Eine Mini-Datenbank mit zwei Tabellen. Jede Aktion schreibt ein Event mit Vorher/Nachher-Schnappschuss. Die Stapel werden – wie in <code>.history_state()</code> – bei jedem Schritt aus den Events neu berechnet. Aufgabe: Mach etwas rückgängig und dann wieder.</p>') +
+    T('<div class="row"><button class="btn small" data-a="add" type="button">Coding hinzufügen</button><button class="btn small" data-a="del" type="button">Letztes Coding löschen</button><button class="btn small" data-a="ren" type="button">Code 1 umbenennen</button><button class="btn small" data-a="delcode" type="button">Letzten Code löschen (mit Codings)</button></div>') +
+    T('<div class="row" style="margin-top:8px"><button class="btn primary small" data-a="undo" type="button">↶ Rückgängig</button><button class="btn primary small" data-a="redo" type="button">↷ Wiederholen</button><button class="btn small ghost" data-a="reset" type="button">Neu anfangen</button><span class="small muted" id="umsg"></span></div>') +
+    T('<div class="labsplit" style="margin-top:12px"><div class="stack" style="gap:10px"><div><div class="eyebrow">Tabelle codes</div><div id="ucodes"></div></div><div><div class="eyebrow">Tabelle codings</div><div id="ucod"></div></div><div><div class="eyebrow">Stapel (berechnet)</div><div id="ust" class="small"></div></div></div><div><div class="eyebrow">Tabelle events (Audit-Trail)</div><div id="uev" style="max-height:420px;overflow:auto"></div></div></div></div>');
+  function tbl(rs, cols) { return '<div class="scroll-x"><table class="t"><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr></thead><tbody>" + (rs.length ? rs.map(function (r) { return "<tr>" + cols.map(function (c) { return "<td>" + esc(r[c]) + "</td>"; }).join("") + "</tr>"; }).join("") : '<tr><td colspan="' + cols.length + T('" class="muted small">leer</td></tr>')) + "</tbody></table></div>"; }
   function draw() {
     var h = hist();
     host.querySelector("#ucodes").innerHTML = tbl(db.codes, ["id", "label"]);
     host.querySelector("#ucod").innerHTML = tbl(db.codings, ["id", "code_id", "start", "end"]);
-    host.querySelector("#ust").innerHTML = "Undo: " + (h.undo.length ? h.undo.map(function (i) { return "<code>#" + i + "</code>"; }).join(" ") : "<span class='muted'>leer</span>") + "<br>Redo: " + (h.redo.length ? h.redo.map(function (i) { return "<code>#" + i + "</code>"; }).join(" ") : "<span class='muted'>leer</span>") + "<br><span class='muted'>Beachte: AUTOINCREMENT vergibt ids nie doppelt, auch nach dem Löschen.</span>";
+    host.querySelector("#ust").innerHTML = "Undo: " + (h.undo.length ? h.undo.map(function (i) { return "<code>#" + i + "</code>"; }).join(" ") : T("<span class='muted'>leer</span>")) + "<br>Redo: " + (h.redo.length ? h.redo.map(function (i) { return "<code>#" + i + "</code>"; }).join(" ") : T("<span class='muted'>leer</span>")) + T("<br><span class='muted'>Beachte: AUTOINCREMENT vergibt ids nie doppelt, auch nach dem Löschen.</span>");
     host.querySelector("#uev").innerHTML = events.slice().reverse().map(function (e) {
       return '<details class="small" style="border-bottom:1px solid var(--line);padding:5px 0"><summary><code>#' + e.id + "</code> <b>" + esc(e.action) + "</b> " + esc(e.details.desc || "") + '</summary><div class="out" style="margin-top:6px">' + esc(JSON.stringify(e.details, null, 1)) + "</div></details>";
     }).join("");

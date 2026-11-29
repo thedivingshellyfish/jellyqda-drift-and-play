@@ -13,27 +13,27 @@ function rFnsWithTitle() { return FNS.filter(function (f) { return f.kind === "R
 function qFileOf(f) {
   var pool = (f.kind === "js" ? CODE_FILES.filter(function (x) { return /\.js$/.test(x.path); }) : R_FILES).map(function (x) { return x.path; }).filter(function (p) { return p !== f.file; });
   var o = [f.file].concat(pick(pool, 3));
-  return { fn: f.id, qid: "auto:file:" + f.id, src: "automatisch", q: "In welcher Datei ist `" + f.name + "` definiert?", o: o.map(function (p) { return "`" + p + "`"; }), a: 0, w: "`" + f.name + "` steht in [[" + f.file + "]], Zeile " + f.line + "." };
+  return { fn: f.id, qid: "auto:file:" + f.id, src: "automatisch", q: T("In welcher Datei ist `") + f.name + T("` definiert?"), o: o.map(function (p) { return "`" + p + "`"; }), a: 0, w: "`" + f.name + T("` steht in [[") + f.file + T("]], Zeile ") + f.line + "." };
 }
 function qWhat(f) {
   var others = pick(rFnsWithTitle().filter(function (g) { return g.name !== f.name && g.title !== f.title; }), 3);
-  return { fn: f.id, qid: "auto:what:" + f.id, src: "automatisch, Titel aus der roxygen-Doku", q: "Was macht `" + f.name + "`?", o: [f.title].concat(others.map(function (g) { return g.title; })), a: 0, w: "Die anderen Beschreibungen gehören zu " + others.map(function (g) { return "[[" + g.name + "]]"; }).join(", ") + "." };
+  return { fn: f.id, qid: "auto:what:" + f.id, src: T("automatisch, Titel aus der roxygen-Doku"), q: T("Was macht `") + f.name + "`?", o: [f.title].concat(others.map(function (g) { return g.title; })), a: 0, w: T("Die anderen Beschreibungen gehören zu ") + others.map(function (g) { return "[[" + g.name + "]]"; }).join(", ") + "." };
 }
 function qCalls(f) {
   if (!f.calls.length) return null;
   var right = pick(f.calls, 1)[0];
   var pool = FNS.filter(function (g) { return g.kind === f.kind && g.name !== f.name && f.calls.indexOf(g.name) < 0 && (g.by || []).length; }).map(function (g) { return g.name; });
-  return { fn: f.id, qid: "auto:calls:" + f.id, src: "automatisch aus dem Aufruf-Graph", q: "Welche dieser Funktionen ruft `" + f.name + "` direkt auf?", o: ["`" + right + "`"].concat(pick(pool, 3).map(function (n) { return "`" + n + "`"; })), a: 0, w: "`" + f.name + "` ruft auf: " + f.calls.slice(0, 8).map(function (n) { return "[[" + n + "]]"; }).join(", ") + "." };
+  return { fn: f.id, qid: "auto:calls:" + f.id, src: T("automatisch aus dem Aufruf-Graph"), q: T("Welche dieser Funktionen ruft `") + f.name + T("` direkt auf?"), o: ["`" + right + "`"].concat(pick(pool, 3).map(function (n) { return "`" + n + "`"; })), a: 0, w: "`" + f.name + T("` ruft auf: ") + f.calls.slice(0, 8).map(function (n) { return "[[" + n + "]]"; }).join(", ") + "." };
 }
 function qExp(f) {
-  return { fn: f.id, qid: "auto:exp:" + f.id, src: "automatisch aus NAMESPACE", q: "Ist `" + f.name + "` für Nutzerinnen und Nutzer exportiert?", o: ["Ja, exportiert (steht in NAMESPACE)", "Nein, interne Hilfsfunktion"], a: f.exp ? 0 : 1, w: f.exp ? "Sie hat @export und steht in NAMESPACE." : "Kein @export. " + (f.name[0] === "." ? "Der Punkt am Anfang verrät es schon." : "") };
+  return { fn: f.id, qid: "auto:exp:" + f.id, src: T("automatisch aus NAMESPACE"), q: T("Ist `") + f.name + T("` für Nutzerinnen und Nutzer exportiert?"), o: [T("Ja, exportiert (steht in NAMESPACE)"), T("Nein, interne Hilfsfunktion")], a: f.exp ? 0 : 1, w: f.exp ? T("Sie hat @export und steht in NAMESPACE.") : T("Kein @export. ") + (f.name[0] === "." ? T("Der Punkt am Anfang verrät es schon.") : "") };
 }
 function qHead(p) {
   var info = D.info[p]; if (!info || !info.head || info.head.length < 25) return null;
   var b = base(p), txt = info.head.replace(new RegExp(b.replace(/[.]/g, "\\."), "g"), "…").replace(/^…\s*--\s*/, "");
   if (txt.length > 200) txt = txt.slice(0, 197) + "…";
   var same = CODE_FILES.filter(function (x) { return x.path !== p && x.path.split(".").pop() === p.split(".").pop(); }).map(function (x) { return x.path; });
-  return { qid: "auto:head:" + p, src: "automatisch aus dem Kopfkommentar", q: "Zu welcher Datei gehört dieser Kopfkommentar?\n\n„" + txt + "“", o: [p].concat(pick(same, 3)).map(function (x) { return "`" + x + "`"; }), a: 0, w: "Das ist der Kopf von [[" + p + "]]." };
+  return { qid: "auto:head:" + p, src: T("automatisch aus dem Kopfkommentar"), q: T("Zu welcher Datei gehört dieser Kopfkommentar?\n\n„") + txt + "“", o: [p].concat(pick(same, 3)).map(function (x) { return "`" + x + "`"; }), a: 0, w: T("Das ist der Kopf von [[") + p + "]]." };
 }
 function autoForSkill(s, n) {
   var fs = (s.fns || []).map(fnByName).filter(Boolean);

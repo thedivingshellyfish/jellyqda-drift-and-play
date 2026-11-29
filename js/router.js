@@ -45,7 +45,7 @@ function route() {
       if (!p && m[2]) { p = SLUG_FILE[m[1] + "-L" + m[2]]; ln = null; }
       return vFiles(p, ln);
     }
-  } catch (e) { app.innerHTML = '<div class="panel">Diese Ansicht konnte nicht geladen werden: ' + esc(e.message) + "</div>"; console.error(e); return; }
+  } catch (e) { app.innerHTML = T('<div class="panel">Diese Ansicht konnte nicht geladen werden: ') + esc(e.message) + "</div>"; console.error(e); return; }
   vStart();
 }
 // Theme
@@ -57,8 +57,8 @@ function themeIcon() {
   // Browser-Leiste in der Farbe des gewählten Designs (index.html setzt sie sonst nach Systemeinstellung)
   document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", d ? "#0b1317" : "#eef2f4"); });
   themeBtn.classList.toggle("down", d);
-  themeBtn.setAttribute("aria-label", d ? "Dunkel: die Qualle ist abgetaucht. Tippen zum Auftauchen (hell)" : "Hell: die Qualle ist aufgetaucht. Tippen zum Abtauchen (dunkel)");
-  themeBtn.title = d ? "Auftauchen (hell)" : "Abtauchen (dunkel)";
+  themeBtn.setAttribute("aria-label", d ? T("Dunkel: die Qualle ist abgetaucht. Tippen zum Auftauchen (hell)") : T("Hell: die Qualle ist aufgetaucht. Tippen zum Abtauchen (dunkel)"));
+  themeBtn.title = d ? T("Auftauchen (hell)") : T("Abtauchen (dunkel)");
 }
 themeBtn.onclick = function () {
   var nx = curTheme() === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", nx);
@@ -67,6 +67,21 @@ themeBtn.onclick = function () {
 };
 try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", themeIcon); } catch (e) {}
 themeIcon();
+// Language: the button and the footer link lead to the same view in the
+// other language (English at the root, German under de/). The progress is
+// shared, it lives in the same localStorage.
+function langLinks() {
+  var other = LANG === "en" ? "de" : "en";
+  document.querySelectorAll("#langbtn, .foot .langlink").forEach(function (a) { a.href = langUrl(other); });
+}
+// Footer: "Privacy" opens the help sheet at its privacy section.
+document.getElementById("privbtn").onclick = function () {
+  sheetHelp();
+  var d = document.getElementById("datenschutz");
+  if (d) d.scrollIntoView({ block: "start" });
+};
+window.addEventListener("hashchange", langLinks);
+langLinks();
 window.addEventListener("hashchange", route);
 updateLevel();
 if (window.checkBadges) checkBadges();   // Muscheln aus älterem Spielstand nachtragen

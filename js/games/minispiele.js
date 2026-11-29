@@ -9,7 +9,7 @@
    ========================================================================== */
 "use strict";
 
-function simpleOf(f) { var s = (window.JQC.fnSimple || {})[f.name]; return s || (f.title ? f.title + " (Beschreibung aus der englischen Doku)" : "Interne Hilfsfunktion in " + f.file + "."); }
+function simpleOf(f) { var s = (window.JQC.fnSimple || {})[f.name]; return s || (f.title ? f.title + T(" (Beschreibung aus der englischen Doku)") : T("Interne Hilfsfunktion in ") + f.file + "."); }
 G.simpleOf = simpleOf;
 function codeLines(f) {
   var L = A().srcLines(f.file); if (!L) return [];
@@ -47,7 +47,7 @@ function makeGap(f) {
   var from = Math.max(0, c.i - 3), to = Math.min(lines.length, c.i + 3);
   var ctx = lines.slice(from, to).map(function (l, k) { return from + k === c.i ? l.slice(0, c.at) + "____" + l.slice(c.at + c.tok.length) : l; }).join("\n");
   var expl = (window.JQC.words || {})[c.tok] || (A().fnByName(c.tok) ? "`" + c.tok + "`: " + simpleOf(A().fnByName(c.tok)) : "");
-  return { q: "Welches Wort fehlt in diesem Ausschnitt aus `" + f.name + "`?", code: ctx, o: [c.tok].concat(others.slice(0, 3)).map(function (x) { return "`" + x + "`"; }), a: 0, w: expl };
+  return { q: T("Welches Wort fehlt in diesem Ausschnitt aus `") + f.name + "`?", code: ctx, o: [c.tok].concat(others.slice(0, 3)).map(function (x) { return "`" + x + "`"; }), a: 0, w: expl };
 }
 // Code-Puzzle (Parsons): Blöcke ordnen oder tippen
 function gameParsons(host, f, done, opts) {
@@ -58,15 +58,15 @@ function gameParsons(host, f, done, opts) {
   while (order.every(function (k, i) { return target[k] === target[i]; }) && tries++ < 10) order = shuffle(order);
   var mode = opts.mode || "blocks", picked = [];
   function header() {
-    return '<p class="q">Bring die Zeilen von <code>' + esc(f.name) + "</code> in die richtige Reihenfolge." + (sn.cut ? " <span class='muted small'>(die ersten " + target.length + " von " + sn.total + " Codezeilen, ohne Kommentare)</span>" : "") + "</p>" +
-      '<p class="small muted" style="margin:-4px 0 10px">Tipp: ' + esc(simpleOf(f)) + "</p>" +
+    return T('<p class="q">Bring die Zeilen von <code>') + esc(f.name) + T("</code> in die richtige Reihenfolge.") + (sn.cut ? T(" <span class='muted small'>(die ersten ") + target.length + T(" von ") + sn.total + T(" Codezeilen, ohne Kommentare)</span>") : "") + "</p>" +
+      T('<p class="small muted" style="margin:-4px 0 10px">Tipp: ') + esc(simpleOf(f)) + "</p>" +
       '<div class="chips" role="tablist" style="margin-bottom:10px">' +
-      [["blocks", "Blöcke ordnen"], ["type", "Abtippen · Bonus"], ["head", "Aus dem Kopf · Super-Bonus"]].map(function (m) { return '<button type="button" class="chip' + (mode === m[0] ? " on" : "") + '" data-mode="' + m[0] + '">' + m[1] + "</button>"; }).join("") + "</div>";
+      [["blocks", T("Blöcke ordnen")], ["type", T("Abtippen · Bonus")], ["head", T("Aus dem Kopf · Super-Bonus")]].map(function (m) { return '<button type="button" class="chip' + (mode === m[0] ? " on" : "") + '" data-mode="' + m[0] + '">' + m[1] + "</button>"; }).join("") + "</div>";
   }
   function blockHtml(k, cls) { return '<button type="button" class="pblock ' + (cls || "") + '" data-k="' + k + '"><code>' + A().highlightLines(target[k], "r", false)[0] + "</code></button>"; }
   function draw() {
     if (mode === "blocks") {
-      host.innerHTML = header() + '<div class="pans"><div class="eyebrow">Deine Reihenfolge</div><div class="pans-list">' + (picked.length ? picked.map(function (k) { return blockHtml(k, "in"); }).join("") : '<p class="muted small" style="margin:6px">Tippe unten auf die Zeile, die als Erstes kommt.</p>') + '</div></div><div class="eyebrow" style="margin-top:10px">Verfügbare Zeilen</div><div class="ppool">' + order.filter(function (k) { return picked.indexOf(k) < 0; }).map(function (k) { return blockHtml(k); }).join("") + '</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" data-check ' + (picked.length === target.length ? "" : "disabled") + '>Prüfen</button><button class="btn ghost small" type="button" data-reset>Von vorn</button></div><div class="fb"></div>';
+      host.innerHTML = header() + T('<div class="pans"><div class="eyebrow">Deine Reihenfolge</div><div class="pans-list">') + (picked.length ? picked.map(function (k) { return blockHtml(k, "in"); }).join("") : T('<p class="muted small" style="margin:6px">Tippe unten auf die Zeile, die als Erstes kommt.</p>')) + T('</div></div><div class="eyebrow" style="margin-top:10px">Verfügbare Zeilen</div><div class="ppool">') + order.filter(function (k) { return picked.indexOf(k) < 0; }).map(function (k) { return blockHtml(k); }).join("") + '</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" data-check ' + (picked.length === target.length ? "" : "disabled") + T('>Prüfen</button><button class="btn ghost small" type="button" data-reset>Von vorn</button></div><div class="fb"></div>');
       host.querySelectorAll(".pans-list .pblock").forEach(function (b) { b.onclick = function () { picked.splice(picked.indexOf(+b.dataset.k), 1); draw(); }; });
       host.querySelectorAll(".ppool .pblock").forEach(function (b) { b.onclick = function () { picked.push(+b.dataset.k); draw(); }; });
       host.querySelector("[data-reset]").onclick = function () { picked = []; draw(); };
@@ -74,13 +74,13 @@ function gameParsons(host, f, done, opts) {
         var ok = picked.every(function (k, i) { return normLine(target[k]) === normLine(target[i]); });
         host.querySelectorAll(".pans-list .pblock").forEach(function (b, i) { b.disabled = true; b.classList.add(normLine(target[+b.dataset.k]) === normLine(target[i]) ? "right" : "wrong"); });
         host.querySelectorAll("[data-check],[data-reset],[data-mode]").forEach(function (b) { b.disabled = true; });
-        done(ok, ok ? "Genau so steht es im Code." : "So ist es richtig:\n", "blocks", target);
+        done(ok, ok ? T("Genau so steht es im Code.") : T("So ist es richtig:\n"), "blocks", target);
       };
     } else {
-      host.innerHTML = header() + (mode === "type" ? '<div class="eyebrow">Diese Zeilen, gemischt</div><div class="ppool ref">' + order.map(function (k) { return blockHtml(k, "ref"); }).join("") + "</div>" : '<p class="small">Schreib die ersten ' + target.length + " Codezeilen von <code>" + esc(f.name) + "</code> aus dem Gedächtnis. Einrückung und Leerzeichen sind egal, Kommentare weglassen." + "</p>") +
-        '<textarea id="ptype" rows="' + Math.min(14, target.length + 2) + '" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + esc(target[0].trim()) + '…" aria-label="Code eintippen"></textarea><div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-check>Prüfen</button><span class="small muted" id="pinfo"></span></div><div class="fb"></div>';
+      host.innerHTML = header() + (mode === "type" ? T('<div class="eyebrow">Diese Zeilen, gemischt</div><div class="ppool ref">') + order.map(function (k) { return blockHtml(k, "ref"); }).join("") + "</div>" : T('<p class="small">Schreib die ersten ') + target.length + T(" Codezeilen von <code>") + esc(f.name) + T("</code> aus dem Gedächtnis. Einrückung und Leerzeichen sind egal, Kommentare weglassen.") + "</p>") +
+        '<textarea id="ptype" rows="' + Math.min(14, target.length + 2) + '" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="' + esc(target[0].trim()) + T('…" aria-label="Code eintippen"></textarea><div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-check>Prüfen</button><span class="small muted" id="pinfo"></span></div><div class="fb"></div>');
       var ta = host.querySelector("#ptype");
-      ta.oninput = function () { var n = ta.value.split("\n").filter(function (l) { return l.trim(); }).length; host.querySelector("#pinfo").textContent = n + " von " + target.length + " Zeilen"; };
+      ta.oninput = function () { var n = ta.value.split("\n").filter(function (l) { return l.trim(); }).length; host.querySelector("#pinfo").textContent = n + T(" von ") + target.length + T(" Zeilen"); };
       host.querySelector("[data-check]").onclick = function () {
         var got = ta.value.split("\n").map(norm).filter(Boolean), want = target.map(norm), bad = -1;
         for (var i = 0; i < want.length; i++) if (got[i] !== want[i]) { bad = i; break; }
@@ -88,11 +88,11 @@ function gameParsons(host, f, done, opts) {
         var ok = bad < 0;
         if (!ok && !host._retry) {
           host._retry = 1;
-          host.querySelector(".fb").innerHTML = '<div class="why"><b class="check no">Noch nicht.</b> Zeile ' + (bad + 1) + " stimmt nicht." + (got[bad] != null ? " Du hast: <code>" + esc(got[bad]) + "</code>" : " Sie fehlt noch.") + " Du hast einen zweiten Versuch.</div>";
+          host.querySelector(".fb").innerHTML = T('<div class="why"><b class="check no">Noch nicht.</b> Zeile ') + (bad + 1) + T(" stimmt nicht.") + (got[bad] != null ? T(" Du hast: <code>") + esc(got[bad]) + "</code>" : T(" Sie fehlt noch.")) + T(" Du hast einen zweiten Versuch.</div>");
           return;
         }
         ta.disabled = true; host.querySelectorAll("[data-check],[data-mode]").forEach(function (b) { b.disabled = true; });
-        done(ok, ok ? "Perfekt abgetippt!" : "So ist es richtig:\n", mode, target);
+        done(ok, ok ? T("Perfekt abgetippt!") : T("So ist es richtig:\n"), mode, target);
       };
     }
     host.querySelectorAll("[data-mode]").forEach(function (b) { b.onclick = function () { mode = b.dataset.mode; picked = []; host._retry = 0; draw(); }; });
@@ -109,7 +109,7 @@ function gameMemory(host, fs, done) {
   cards = shuffle(cards);
   var open = [], found = {}, moves = 0, lock = false;
   function draw() {
-    host.innerHTML = '<p class="q">Finde die Paare: Funktion und was sie tut.</p><div class="memo-grid">' + cards.map(function (c, i) { var up = open.indexOf(i) >= 0 || found[c.p]; return '<button type="button" class="mcard' + (up ? " up" : "") + (found[c.p] ? " done" : "") + '" data-i="' + i + '" aria-label="Karte ' + (i + 1) + '">' + (up ? c.t : "<span>?</span>") + "</button>"; }).join("") + '</div><p class="small muted">Züge: ' + moves + "</p>";
+    host.innerHTML = T('<p class="q">Finde die Paare: Funktion und was sie tut.</p><div class="memo-grid">') + cards.map(function (c, i) { var up = open.indexOf(i) >= 0 || found[c.p]; return '<button type="button" class="mcard' + (up ? " up" : "") + (found[c.p] ? " done" : "") + '" data-i="' + i + T('" aria-label="Karte ') + (i + 1) + '">' + (up ? c.t : "<span>?</span>") + "</button>"; }).join("") + T('</div><p class="small muted">Züge: ') + moves + "</p>";
     host.querySelectorAll(".mcard").forEach(function (b) {
       b.onclick = function () {
         var i = +b.dataset.i; if (lock || found[cards[i].p] || open.indexOf(i) >= 0) return;

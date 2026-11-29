@@ -48,6 +48,6 @@ function jellySvg(f, o) {
   // Schwarm komplett (alle Quallen der Datei ausgewachsen): goldener Glanz + Funkeln
   if (st === 4 && window.swarmComplete && swarmComplete(f.file)) out = '<ellipse cx="50" cy="44" rx="44" ry="36" fill="#f3c84b" opacity=".22"/>' + out + '<path class="spark" d="M82,18 l2,6 6,2 -6,2 -2,6 -2,-6 -6,-2 6,-2z M16,30 l1.5,4 4,1.5 -4,1.5 -1.5,4 -1.5,-4 -4,-1.5 4,-1.5z" fill="#ffe27a"/>';
   out = '<g class="bob">' + out + "</g>";
-  return '<svg class="jelly ' + (o.anim === false ? "" : "anim") + '" viewBox="0 0 100 120" width="' + size + '" height="' + (size * 1.2) + '" role="img" aria-label="Qualle ' + esc(f.name) + ", " + (st < 0 ? "Ei" : STAGES[st]) + '">' + out + "</svg>";
+  return '<svg class="jelly ' + (o.anim === false ? "" : "anim") + '" viewBox="0 0 100 120" width="' + size + '" height="' + (size * 1.2) + T('" role="img" aria-label="Qualle ') + esc(f.name) + ", " + (st < 0 ? T("Ei") : STAGES[st]) + '">' + out + "</svg>";
 }
 G.jellySvg = jellySvg;

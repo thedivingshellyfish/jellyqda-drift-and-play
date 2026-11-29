@@ -36,36 +36,36 @@ LABS.git = function (host) {
     var w = words(cmd.trim()); if (!w.length) return;
     if (w[0] === "clear") { lines = []; return; }
     if (w[0] === "help" || w[0] === "hilfe") {
-      say(esc("Befehle: ls · edit <datei> · git status · git add <datei>|. · git commit -m \"Nachricht\" · git log --oneline · git diff · git branch [name] · git switch <name> · git switch -c <name> · git checkout -b <name> · git merge <name> · git restore . · reset · clear")); return;
+      say(esc(T("Befehle: ls · edit <datei> · git status · git add <datei>|. · git commit -m \"Nachricht\" · git log --oneline · git diff · git branch [name] · git switch <name> · git switch -c <name> · git checkout -b <name> · git merge <name> · git restore . · reset · clear"))); return;
     }
-    if (w[0] === "reset") { reset(); lines = []; say("Neues Repository mit einem Commit auf main.", "ok"); return; }
-    if (w[0] === "ls") { Object.keys(st.work).sort().forEach(function (f) { say(esc(f) + "  (Version " + st.work[f] + (st.conflict[f] ? ", KONFLIKT" : "") + ")"); }); return; }
+    if (w[0] === "reset") { reset(); lines = []; say(T("Neues Repository mit einem Commit auf main."), "ok"); return; }
+    if (w[0] === "ls") { Object.keys(st.work).sort().forEach(function (f) { say(esc(f) + T("  (Version ") + st.work[f] + (st.conflict[f] ? T(", KONFLIKT") : "") + ")"); }); return; }
     if (w[0] === "edit" || w[0] === "nano" || w[0] === "code") {
-      var f = w[1]; if (!f) { say("Welche Datei? z. B. edit R/coding.R", "err"); return; }
+      var f = w[1]; if (!f) { say(T("Welche Datei? z. B. edit R/coding.R"), "err"); return; }
       st.work[f] = (st.work[f] || 0) + 1; delete st.conflict[f];
-      say("Du hast " + esc(f) + " bearbeitet" + (tree()[f] ? "." : " (neue Datei)."), "ok"); return;
+      say(TF(tree()[f] ? "Du hast {1} bearbeitet." : "Du hast {1} bearbeitet (neue Datei).", esc(f)), "ok"); return;
     }
-    if (w[0] !== "git") { say("Unbekannter Befehl. Tippe help.", "err"); return; }
+    if (w[0] !== "git") { say(T("Unbekannter Befehl. Tippe help."), "err"); return; }
     var sub = w[1], args = w.slice(2);
     if (sub === "status") {
-      say("Auf Branch " + esc(st.head) + (st.merging ? " · Merge läuft" : ""));
+      say(T("Auf Branch ") + esc(st.head) + (st.merging ? T(" · Merge läuft") : ""));
       var staged = diff(tree(), st.index), unst = diff(st.index, st.work);
-      if (staged.length) { say("Zum Commit vorgemerkt:"); staged.forEach(function (f) { say("  <span class='ok'>" + (tree()[f] ? "geändert" : "neu") + ":   " + esc(f) + "</span>"); }); }
-      if (unst.length) { say("Nicht vorgemerkte Änderungen:"); unst.forEach(function (f) { say("  <span class='err'>" + (st.conflict[f] ? "KONFLIKT" : "geändert") + ":   " + esc(f) + "</span>"); }); }
-      if (!staged.length && !unst.length) say("nichts zu committen, Arbeitsverzeichnis sauber");
+      if (staged.length) { say(T("Zum Commit vorgemerkt:")); staged.forEach(function (f) { say("  <span class='ok'>" + (tree()[f] ? T("geändert") : T("neu")) + ":   " + esc(f) + "</span>"); }); }
+      if (unst.length) { say(T("Nicht vorgemerkte Änderungen:")); unst.forEach(function (f) { say("  <span class='err'>" + (st.conflict[f] ? T("KONFLIKT") : T("geändert")) + ":   " + esc(f) + "</span>"); }); }
+      if (!staged.length && !unst.length) say(T("nichts zu committen, Arbeitsverzeichnis sauber"));
       return;
     }
     if (sub === "add") {
-      if (!args.length) { say("git add braucht eine Datei oder .", "err"); return; }
+      if (!args.length) { say(T("git add braucht eine Datei oder ."), "err"); return; }
       var fs = (args[0] === "." || args[0] === "-A") ? Object.keys(st.work) : args;
-      fs.forEach(function (f) { if (st.work[f] == null) { say("Pfad '" + esc(f) + "' gibt es nicht.", "err"); return; } if (st.conflict[f]) { say(esc(f) + " hat noch einen Konflikt: erst mit edit lösen.", "err"); return; } st.index[f] = st.work[f]; });
+      fs.forEach(function (f) { if (st.work[f] == null) { say(T("Pfad '") + esc(f) + T("' gibt es nicht."), "err"); return; } if (st.conflict[f]) { say(esc(f) + T(" hat noch einen Konflikt: erst mit edit lösen."), "err"); return; } st.index[f] = st.work[f]; });
       return;
     }
     if (sub === "commit") {
       var mi = args.indexOf("-m"), msg = mi >= 0 ? args[mi + 1] : null;
-      if (!msg) { say("Bitte eine Nachricht angeben: git commit -m \"…\"", "err"); return; }
-      if (!diff(tree(), st.index).length && !st.merging) { say("nichts zu committen (erst git add)", "err"); return; }
-      if (Object.keys(st.conflict).length) { say("Erst alle Konflikte lösen.", "err"); return; }
+      if (!msg) { say(T("Bitte eine Nachricht angeben: git commit -m \"…\""), "err"); return; }
+      if (!diff(tree(), st.index).length && !st.merging) { say(T("nichts zu committen (erst git add)"), "err"); return; }
+      if (Object.keys(st.conflict).length) { say(T("Erst alle Konflikte lösen."), "err"); return; }
       var c = { id: hex(), msg: msg, parents: [headId()].concat(st.merging ? [st.merging] : []), branch: st.head, files: copy(st.index) };
       st.commits.push(c); st.branches[st.head] = c.id; st.merging = null;
       say("[" + esc(st.head) + " " + c.id + "] " + esc(msg), "ok"); return;
@@ -77,28 +77,28 @@ LABS.git = function (host) {
       list.forEach(function (c) { var lab = Object.keys(st.branches).filter(function (b) { return st.branches[b] === c.id; }); say("<span class='ok'>" + c.id + "</span> " + (lab.length ? "(" + lab.map(function (b) { return (b === st.head ? "HEAD -> " : "") + esc(b); }).join(", ") + ") " : "") + esc(c.msg) + (c.parents.length > 1 ? " <span class='in'>[Merge]</span>" : "")); });
       return;
     }
-    if (sub === "diff") { var d = diff(st.index, st.work); if (!d.length) say("(keine nicht vorgemerkten Änderungen)"); d.forEach(function (f) { say("<span class='err'>--- a/" + esc(f) + "</span>"); say("<span class='ok'>+++ b/" + esc(f) + "  (Version " + st.work[f] + ")</span>"); }); return; }
-    if (sub === "restore") { st.work = copy(st.index); st.conflict = {}; say("Nicht vorgemerkte Änderungen verworfen.", "ok"); return; }
+    if (sub === "diff") { var d = diff(st.index, st.work); if (!d.length) say(T("(keine nicht vorgemerkten Änderungen)")); d.forEach(function (f) { say("<span class='err'>--- a/" + esc(f) + "</span>"); say("<span class='ok'>+++ b/" + esc(f) + T("  (Version ") + st.work[f] + ")</span>"); }); return; }
+    if (sub === "restore") { st.work = copy(st.index); st.conflict = {}; say(T("Nicht vorgemerkte Änderungen verworfen."), "ok"); return; }
     if (sub === "branch") {
       if (!args.length) { Object.keys(st.branches).forEach(function (b) { say((b === st.head ? "* " : "  ") + esc(b)); }); return; }
-      if (st.branches[args[0]]) { say("Branch '" + esc(args[0]) + "' gibt es schon.", "err"); return; }
-      st.branches[args[0]] = headId(); say("Branch " + esc(args[0]) + " angelegt (zeigt auf " + headId() + ").", "ok"); return;
+      if (st.branches[args[0]]) { say("Branch '" + esc(args[0]) + T("' gibt es schon."), "err"); return; }
+      st.branches[args[0]] = headId(); say("Branch " + esc(args[0]) + T(" angelegt (zeigt auf ") + headId() + ").", "ok"); return;
     }
     if (sub === "switch" || sub === "checkout") {
       var create = args[0] === "-c" || args[0] === "-b", name = create ? args[1] : args[0];
-      if (!name) { say("Welcher Branch?", "err"); return; }
-      if (create) { if (st.branches[name]) { say("Branch '" + esc(name) + "' gibt es schon.", "err"); return; } st.branches[name] = headId(); st.head = name; st.did.branched = 1; say("Zu neuem Branch '" + esc(name) + "' gewechselt.", "ok"); return; }
-      if (!st.branches[name]) { say("Branch '" + esc(name) + "' gibt es nicht.", "err"); return; }
-      if (diff(tree(), st.work).length) { say("Du hast nicht committete Änderungen. Committe sie zuerst oder verwirf sie mit git restore . (In echtem Git dürfen sie manchmal mit.)", "err"); return; }
+      if (!name) { say(T("Welcher Branch?"), "err"); return; }
+      if (create) { if (st.branches[name]) { say("Branch '" + esc(name) + T("' gibt es schon."), "err"); return; } st.branches[name] = headId(); st.head = name; st.did.branched = 1; say(T("Zu neuem Branch '") + esc(name) + T("' gewechselt."), "ok"); return; }
+      if (!st.branches[name]) { say("Branch '" + esc(name) + T("' gibt es nicht."), "err"); return; }
+      if (diff(tree(), st.work).length) { say(T("Du hast nicht committete Änderungen. Committe sie zuerst oder verwirf sie mit git restore . (In echtem Git dürfen sie manchmal mit.)"), "err"); return; }
       st.head = name; st.work = copy(tree()); st.index = copy(tree()); if (name !== "main") st.did.branched = 1;
-      say("Zu Branch '" + esc(name) + "' gewechselt.", "ok"); return;
+      say(T("Zu Branch '") + esc(name) + T("' gewechselt."), "ok"); return;
     }
     if (sub === "merge") {
-      var other = args[0]; if (!st.branches[other]) { say("Branch '" + esc(other || "") + "' gibt es nicht.", "err"); return; }
-      if (diff(tree(), st.work).length) { say("Erst committen, dann mergen.", "err"); return; }
+      var other = args[0]; if (!st.branches[other]) { say("Branch '" + esc(other || "") + T("' gibt es nicht."), "err"); return; }
+      if (diff(tree(), st.work).length) { say(T("Erst committen, dann mergen."), "err"); return; }
       var t = st.branches[other], hId = headId();
-      if (anc(t, hId)) { say("Bereits aktuell."); return; }
-      if (anc(hId, t)) { st.branches[st.head] = t; st.work = copy(C(t).files); st.index = copy(C(t).files); say("Fast-forward: " + esc(st.head) + " zeigt jetzt auf " + t + ".", "ok"); return; }
+      if (anc(t, hId)) { say(T("Bereits aktuell.")); return; }
+      if (anc(hId, t)) { st.branches[st.head] = t; st.work = copy(C(t).files); st.index = copy(C(t).files); say("Fast-forward: " + esc(st.head) + T(" zeigt jetzt auf ") + t + ".", "ok"); return; }
       var b0 = C(base(hId, t)).files, ours = C(hId).files, theirs = C(t).files, merged = copy(ours), conf = [];
       Object.keys(Object.assign({}, ours, theirs)).forEach(function (f) {
         var o = ours[f] !== b0[f], th = theirs[f] !== b0[f];
@@ -108,23 +108,23 @@ LABS.git = function (host) {
       st.merging = t; st.work = copy(merged); st.index = copy(merged);
       if (conf.length) {
         conf.forEach(function (f) { st.conflict[f] = 1; });
-        say("KONFLIKT in " + conf.map(esc).join(", ") + ": beide Branches haben die Datei geändert.", "err");
-        say("Löse ihn mit edit <datei>, dann git add <datei> und git commit -m \"Merge …\"."); return;
+        say(T("KONFLIKT in ") + conf.map(esc).join(", ") + T(": beide Branches haben die Datei geändert."), "err");
+        say(T("Löse ihn mit edit <datei>, dann git add <datei> und git commit -m \"Merge …\".")); return;
       }
       var mc = { id: hex(), msg: "Merge branch '" + other + "' into " + st.head, parents: [hId, t], branch: st.head, files: copy(merged) };
       st.commits.push(mc); st.branches[st.head] = mc.id; st.merging = null;
-      say("Merge-Commit " + mc.id + " mit zwei Eltern erstellt.", "ok"); return;
+      say(T("Merge-Commit ") + mc.id + T(" mit zwei Eltern erstellt."), "ok"); return;
     }
-    say("Diesen git-Befehl kennt der Simulator nicht. Tippe help.", "err");
+    say(T("Diesen git-Befehl kennt der Simulator nicht. Tippe help."), "err");
   }
   function missions() {
     var main = st.branches.main, onBranch = st.commits.some(function (c) { return c.branch !== "main"; });
     var mergedIn = st.commits.some(function (c) { return c.branch !== "main" && anc(c.id, main); });
     var m = [
-      ["Bearbeite eine Datei, stage sie und committe sie auf main", st.commits.some(function (c) { return c.branch === "main" && c.parents.length === 1; })],
-      ["Lege einen Branch an und wechsle hinein (git switch -c feature)", !!st.did.branched],
-      ["Committe eine Änderung auf dem neuen Branch", onBranch],
-      ["Wechsle zurück auf main und merge den Branch", mergedIn]
+      [T("Bearbeite eine Datei, stage sie und committe sie auf main"), st.commits.some(function (c) { return c.branch === "main" && c.parents.length === 1; })],
+      [T("Lege einen Branch an und wechsle hinein (git switch -c feature)"), !!st.did.branched],
+      [T("Committe eine Änderung auf dem neuen Branch"), onBranch],
+      [T("Wechsle zurück auf main und merge den Branch"), mergedIn]
     ];
     if (m.every(function (x) { return x[1]; })) L().markLab("git");
     return m.map(function (x) { return '<div class="mission' + (x[1] ? " done" : "") + '"><span class="box">' + (x[1] ? "✓" : "") + "</span>" + esc(x[0]) + "</div>"; }).join("");
@@ -145,13 +145,13 @@ LABS.git = function (host) {
     });
     return '<svg class="gitgraph" width="100%" height="' + H + '" viewBox="0 0 560 ' + H + '" preserveAspectRatio="xMinYMin meet">' + out + "</svg>";
   }
-  host.innerHTML = '<div class="lab"><h3>Git-Simulator</h3><p class="hint">Tippe Befehle wie in einem echten Terminal. <code>help</code> zeigt alle. Dateien änderst du mit <code>edit R/coding.R</code>.</p>' +
-    '<div class="labsplit"><div><div class="term" id="gt" aria-live="polite"></div><form class="terminput" id="gf"><input id="gi" type="text" autocomplete="off" spellcheck="false" placeholder="git status" aria-label="Befehl"><button class="btn" type="submit">⏎</button></form>' +
-    '<div class="chips" style="margin-top:8px">' + ["edit R/coding.R", "git status", "git add .", "git commit -m \"Offsets prüfen\"", "git switch -c feature/kappa", "git switch main", "git merge feature/kappa", "git log --oneline"].map(function (c) { return '<button type="button" class="chip mono" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div></div>" +
-    '<div class="stack" style="gap:10px"><div><div class="eyebrow">Aufgaben</div><div id="gm" class="stack" style="gap:6px;margin-top:6px"></div></div><div><div class="eyebrow">Verlauf</div><div id="gg" style="overflow-x:auto"></div></div></div></div></div>';
-  var T = host.querySelector("#gt"), I = host.querySelector("#gi");
-  function draw() { T.innerHTML = lines.join(""); T.scrollTop = T.scrollHeight; host.querySelector("#gg").innerHTML = graph(); host.querySelector("#gm").innerHTML = missions(); }
-  say("Willkommen! Ein Repository mit einem Commit auf main ist angelegt. Tippe help.", "ok"); draw();
+  host.innerHTML = T('<div class="lab"><h3>Git-Simulator</h3><p class="hint">Tippe Befehle wie in einem echten Terminal. <code>help</code> zeigt alle. Dateien änderst du mit <code>edit R/coding.R</code>.</p>') +
+    T('<div class="labsplit"><div><div class="term" id="gt" aria-live="polite"></div><form class="terminput" id="gf"><input id="gi" type="text" autocomplete="off" spellcheck="false" placeholder="git status" aria-label="Befehl"><button class="btn" type="submit">⏎</button></form>') +
+    '<div class="chips" style="margin-top:8px">' + ["edit R/coding.R", "git status", "git add .", T("git commit -m \"Offsets prüfen\""), "git switch -c feature/kappa", "git switch main", "git merge feature/kappa", "git log --oneline"].map(function (c) { return '<button type="button" class="chip mono" data-c="' + esc(c) + '">' + esc(c) + "</button>"; }).join("") + "</div></div>" +
+    T('<div class="stack" style="gap:10px"><div><div class="eyebrow">Aufgaben</div><div id="gm" class="stack" style="gap:6px;margin-top:6px"></div></div><div><div class="eyebrow">Verlauf</div><div id="gg" style="overflow-x:auto"></div></div></div></div></div>');
+  var TERM = host.querySelector("#gt"), I = host.querySelector("#gi");
+  function draw() { TERM.innerHTML = lines.join(""); TERM.scrollTop = TERM.scrollHeight; host.querySelector("#gg").innerHTML = graph(); host.querySelector("#gm").innerHTML = missions(); }
+  say(T("Willkommen! Ein Repository mit einem Commit auf main ist angelegt. Tippe help."), "ok"); draw();
   host.querySelector("#gf").onsubmit = function (e) { e.preventDefault(); if (I.value.trim()) { run(I.value); I.value = ""; draw(); } };
   host.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { run(b.dataset.c); draw(); }; });
 };

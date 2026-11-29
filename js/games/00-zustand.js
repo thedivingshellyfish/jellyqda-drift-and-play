@@ -15,7 +15,7 @@ function A() { return window.JQLW.api; }
 function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
 var NURSERY = 5, DECAY_PER_HOUR = 1.5;
-var STAGES = ["Ei", "Polyp", "Ephyra", "Jungqualle", "Meduse"];
+var STAGES = [T("Ei"), "Polyp", "Ephyra", T("Jungqualle"), T("Meduse")];
 function J(id) { var S = A().S(); S.jelly = S.jelly || {}; return S.jelly[id]; }
 function stageOf(j) { if (!j) return -1; if (j.unlocked) return 4; return j.g < 20 ? 0 : j.g < 50 ? 1 : j.g < 80 ? 2 : 3; }
 function attention(j) { if (!j || !j.unlocked) return null; var h = (Date.now() - j.attAt) / 36e5; return Math.max(0, Math.min(100, j.att - h * DECAY_PER_HOUR)); }
@@ -30,7 +30,7 @@ G.xp = function () { var o = allJ(), x = 0; Object.keys(o).forEach(function (k) 
 function hatch(id) {
   var S = A().S(); S.jelly = S.jelly || {};
   if (S.jelly[id]) return true;
-  if (nursery().length >= NURSERY) { A().toast("Der Brutkasten ist voll (" + NURSERY + " Plätze). Zieh erst eine Qualle groß."); return false; }
+  if (nursery().length >= NURSERY) { A().toast(T("Der Brutkasten ist voll (") + NURSERY + T(" Plätze). Zieh erst eine Qualle groß.")); return false; }
   S.jelly[id] = { g: 0, born: Date.now(), unlocked: null, att: 0, attAt: Date.now(), fed: 0, typed: 0, xp: 0 };
   A().save(); return true;
 }
@@ -44,7 +44,7 @@ function grow(id, n) {
   A().save();
   return msg;
 }
-G.grow = function (id, n) { var m = grow(id, n); if (m) A().toast(m === "freigeschaltet" ? "Qualle " + A().ID_FN[id].name + " ist ausgewachsen!" : "Qualle " + A().ID_FN[id].name + " ist jetzt " + m + "."); };
+G.grow = function (id, n) { var m = grow(id, n); if (m) A().toast(m === "freigeschaltet" ? T("Qualle ") + A().ID_FN[id].name + T(" ist ausgewachsen!") : T("Qualle ") + A().ID_FN[id].name + T(" ist jetzt ") + m + "."); };
 function feed(id, amount, xp, typed) {
   var j = J(id); if (!j) return;
   j.att = Math.min(100, attention(j) + amount); j.attAt = Date.now(); j.fed = (j.fed || 0) + 1; if (typed) j.typed = (j.typed || 0) + 1; j.xp = (j.xp || 0) + xp;

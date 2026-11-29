@@ -17,7 +17,7 @@ function simpleS(id) { return (C.simple && C.simple[id]) || {}; }
 function anglerAtBoss(pos, R) {
   var p = pos["m-boss"]; if (!p || !window.creatureSvg) return "";
   var on = stateOf(SK["m-boss"]) !== "locked";
-  return '<g class="boss-angler' + (on ? " on" : "") + '" transform="translate(' + (p.x + R + 8) + "," + (p.y - 30) + ') scale(1.4)"><title>Der Anglerfisch bewacht die Abschlussprüfung</title>' + creatureSvg("angler", 64).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g>";
+  return '<g class="boss-angler' + (on ? " on" : "") + '" transform="translate(' + (p.x + R + 8) + "," + (p.y - 30) + T(') scale(1.4)"><title>Der Anglerfisch bewacht die Abschlussprüfung</title>') + creatureSvg("angler", 64).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g>";
 }
 function vTree() {
   var CW = 108, RH = 112, R = 30, PADX = 30, TOP = 40, BOTTOM = 70, LGAP = 34;
@@ -59,7 +59,7 @@ function vTree() {
   var nodes = ORDER.map(function (s) {
     var p = pos[s.id], st = stateOf(s), col = BRHEX[s.branch], g = simpleS(s.id).glyph || (s.short || s.title).slice(0, 3);
     var gold = S.passed[s.id] === 1;
-    return '<g class="gt-node ' + st + (treeSel === s.id ? " sel" : "") + '" tabindex="0" role="button" aria-label="' + esc(s.title + ", " + ({ passed: "bestanden", open: "offen", locked: "gesperrt" }[st])) + '" data-id="' + s.id + '" style="--c:' + col + '">' +
+    return '<g class="gt-node ' + st + (treeSel === s.id ? " sel" : "") + '" tabindex="0" role="button" aria-label="' + esc(s.title + ", " + ({ passed: T("bestanden"), open: T("offen"), locked: T("gesperrt") }[st])) + '" data-id="' + s.id + '" style="--c:' + col + '">' +
       '<polygon class="ring" points="' + hexPts(p.x, p.y, R + 6) + '"/>' +
       '<polygon class="hex" points="' + hexPts(p.x, p.y, R) + '"' + (st === "passed" ? ' style="fill:' + col + '"' : "") + "/>" +
       '<polygon class="inner" points="' + hexPts(p.x, p.y, R - 5) + '"/>' +
@@ -70,10 +70,10 @@ function vTree() {
   }).join("");
   var nPass = SKILLS.filter(function (s) { return isPassed(s.id); }).length, L = level(xp());
   var el = view(
-    '<div class="gscreen"><div class="gtop"><div><div class="gt-title">DEIN SKILL-RIFF</div><div class="gt-sub">' + nPass + " / " + SKILLS.length + " Skills · Stufe " + L.n + " " + esc(L.name) + " · " + xp() + ' XP</div></div><a class="gbtn" href="#quallen">Zu den Quallen' + (window.JQGAMES && JQGAMES.hungryCount() ? ' <b class="gbadge">' + JQGAMES.hungryCount() + "</b>" : "") + "</a></div>" +
-    '<div class="glayout"><div class="gtree" id="gtree"><svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Skill-Riff">' + scene + bubbles + lanes + edges + nodes + anglerAtBoss(pos, R) + "</svg></div>" +
+    T('<div class="gscreen"><div class="gtop"><div><div class="gt-title">DEIN SKILL-RIFF</div><div class="gt-sub">') + nPass + " / " + SKILLS.length + T(" Skills · Stufe ") + L.n + " " + esc(L.name) + " · " + xp() + T(' XP</div></div><a class="gbtn" href="#quallen">Zu den Quallen') + (window.JQGAMES && JQGAMES.hungryCount() ? ' <b class="gbadge">' + JQGAMES.hungryCount() + "</b>" : "") + "</a></div>" +
+    '<div class="glayout"><div class="gtree" id="gtree"><svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + T('" role="img" aria-label="Skill-Riff">') + scene + bubbles + lanes + edges + nodes + anglerAtBoss(pos, R) + "</svg></div>" +
     '<aside class="gside" id="gside" aria-live="polite"></aside></div>' +
-    '<div class="ghints"><span><b class="key">↑</b> Vom Meeresboden nach oben: Jede Koralle wächst aus den Skills darunter</span><span><b class="key">●</b> Antippen = Details</span><span><b class="key">✥</b> Maustaste gedrückt halten und ziehen = durchs Riff schwimmen</span><span><i class="hx lit"></i>bestanden (Koralle leuchtet)</span><span><i class="hx open"></i>offen</span><span><i class="hx dark"></i>noch ausgebleicht (gesperrt, lesbar)</span></div></div>', "baum");
+    T('<div class="ghints"><span><b class="key">↑</b> Vom Meeresboden nach oben: Jede Koralle wächst aus den Skills darunter</span><span><b class="key">●</b> Antippen = Details</span><span><b class="key">✥</b> Maustaste gedrückt halten und ziehen = durchs Riff schwimmen</span><span><i class="hx lit"></i>bestanden (Koralle leuchtet)</span><span><i class="hx open"></i>offen</span><span><i class="hx dark"></i>noch ausgebleicht (gesperrt, lesbar)</span></div></div>'), "baum");
   var svg = el.querySelector("svg"), side = el.querySelector("#gside"), box = el.querySelector("#gtree");
   function hot(id) {
     var seen = {}, stck = [id];
@@ -86,12 +86,12 @@ function vTree() {
     hot(id);
     var missing = s.req.filter(function (r) { return !isPassed(r); });
     side.innerHTML = '<div class="gs-head" style="--c:' + col + '"><svg viewBox="0 0 80 80" width="64" height="64"><polygon points="' + hexPts(40, 40, 34) + '" fill="' + (st === "passed" ? col : "#0f1a2e") + '" stroke="' + col + '" stroke-width="2.5"/><text x="40" y="46" text-anchor="middle" fill="' + (st === "passed" ? "#08101e" : col) + '" font-weight="800" font-size="16" font-family="var(--f-mono)">' + esc(sim.glyph || "") + '</text></svg><div><div class="gs-branch" style="color:' + col + '">' + esc(BR[s.branch].name) + " · " + s.xp + ' XP</div><div class="gs-title">' + esc(s.title) + "</div></div></div>" +
-      '<div class="gs-state ' + st + '">' + ({ passed: "✓ Bestanden mit " + Math.round(S.passed[id] * 100) + " %", open: "Bereit zum Lernen", locked: "Gesperrt: erst " + missing.map(function (r) { return SK[r].title; }).join(", ") }[st]) + "</div>" +
-      (sim.s ? '<p class="gs-text">' + inline(sim.s) + "</p>" : "") + (sim.why ? '<p class="gs-why"><b>Wozu?</b> ' + inline(sim.why) + "</p>" : "") +
-      (window.JQGAMES && JQGAMES.eggsOfSkill(id).length ? '<p class="gs-why"><b>Quallen-Eier:</b> ' + JQGAMES.eggsOfSkill(id).length + " Funktionen gehören zu diesem Skill. " + '<a href="#eier" style="color:#9ed6f7">Zu den Eiern</a></p>' : "") +
-      '<div class="gs-btns"><a class="gbtn primary" href="#skill-' + id + '">' + (st === "passed" ? "Wiederholen" : S.step && S.step[id] ? "Weiterlernen" : "Lernen") + '</a>' + (s.lab ? '<a class="gbtn" href="#labor-' + s.lab + '">Labor</a>' : "") + "</div>" +
-      (s.req.length ? '<div class="gs-req"><span>Braucht:</span>' + s.req.map(function (r) { return '<button type="button" data-go="' + r + '" class="' + (isPassed(r) ? "ok" : "") + '">' + esc(SK[r].short || SK[r].title) + "</button>"; }).join("") + "</div>" : "") +
-      (function () { var nxs = SKILLS.filter(function (x) { return x.req.indexOf(id) >= 0; }); return nxs.length ? '<div class="gs-req"><span>Schaltet frei:</span>' + nxs.map(function (x) { return '<button type="button" data-go="' + x.id + '">' + esc(x.short || x.title) + "</button>"; }).join("") + "</div>" : ""; })();
+      '<div class="gs-state ' + st + '">' + ({ passed: T("✓ Bestanden mit ") + Math.round(S.passed[id] * 100) + " %", open: T("Bereit zum Lernen"), locked: T("Gesperrt: erst ") + missing.map(function (r) { return SK[r].title; }).join(", ") }[st]) + "</div>" +
+      (sim.s ? '<p class="gs-text">' + inline(sim.s) + "</p>" : "") + (sim.why ? T('<p class="gs-why"><b>Wozu?</b> ') + inline(sim.why) + "</p>" : "") +
+      (window.JQGAMES && JQGAMES.eggsOfSkill(id).length ? T('<p class="gs-why"><b>Quallen-Eier:</b> ') + JQGAMES.eggsOfSkill(id).length + T(" Funktionen gehören zu diesem Skill. ") + T('<a href="#eier" style="color:#9ed6f7">Zu den Eiern</a></p>') : "") +
+      '<div class="gs-btns"><a class="gbtn primary" href="#skill-' + id + '">' + (st === "passed" ? T("Wiederholen") : S.step && S.step[id] ? T("Weiterlernen") : T("Lernen")) + '</a>' + (s.lab ? '<a class="gbtn" href="#labor-' + s.lab + T('">Labor</a>') : "") + "</div>" +
+      (s.req.length ? T('<div class="gs-req"><span>Braucht:</span>') + s.req.map(function (r) { return '<button type="button" data-go="' + r + '" class="' + (isPassed(r) ? "ok" : "") + '">' + esc(SK[r].short || SK[r].title) + "</button>"; }).join("") + "</div>" : "") +
+      (function () { var nxs = SKILLS.filter(function (x) { return x.req.indexOf(id) >= 0; }); return nxs.length ? T('<div class="gs-req"><span>Schaltet frei:</span>') + nxs.map(function (x) { return '<button type="button" data-go="' + x.id + '">' + esc(x.short || x.title) + "</button>"; }).join("") + "</div>" : ""; })();
     side.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { select(b.dataset.go); center(b.dataset.go, true); }; });
   }
   function center(id, smooth) { var p = pos[id]; box.scrollTo({ top: Math.max(0, p.y - box.clientHeight / 2), left: Math.max(0, p.x - box.clientWidth / 2), behavior: smooth ? "smooth" : "auto" }); }

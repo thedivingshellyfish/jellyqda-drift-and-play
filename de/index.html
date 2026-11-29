@@ -1,0 +1,173 @@
+<!-- ERZEUGT von tools/build_de.py aus ../index.html – bitte dort ändern.
+     jellyqda drift & play – jellyqda spielerisch lernen / learn jellyqda by playing.
+     Aufbau: siehe README.md. Kein Build-Schritt: Diese Datei lädt alle CSS- und JS-Dateien
+     in fester Reihenfolge. Alle Skripte teilen sich einen gemeinsamen (globalen) Namensraum.
+     Zwei Sprachen wie in der ganzen jellyqda-Familie: Diese Datei ist die englische Seite,
+     de/index.html die deutsche. de/index.html wird aus dieser Datei erzeugt:
+     python3 tools/build_de.py (nach jeder Änderung hier ausführen). -->
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>jellyqda Drift &amp; Play</title>
+<!-- Logo von drift & play: Violett -> Türkis -> Limette (logo.svg; App-Icon als PNG für den Home-Bildschirm) -->
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#eef2f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1317" media="(prefers-color-scheme: dark)">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="jellyqda drift &amp; play: jellyqda spielerisch lernen, mit Skill-Tree, Quallen-Aufzucht, Minispielen und Code-Atlas.">
+<!-- Schriften liegen im Projekt (fonts/, css/00-schriften.css): keine Anfrage an Google Fonts -->
+<link rel="stylesheet" href="../css/00-schriften.css">
+
+<!-- Styles, in dieser Reihenfolge (Kaskade) -->
+<link rel="stylesheet" href="../css/01-grundlagen-und-farben.css">
+<link rel="stylesheet" href="../css/02-kopfzeile.css">
+<link rel="stylesheet" href="../css/03-bausteine.css">
+<link rel="stylesheet" href="../css/04-start.css">
+<link rel="stylesheet" href="../css/05-lektion.css">
+<link rel="stylesheet" href="../css/06-code.css">
+<link rel="stylesheet" href="../css/07-quiz.css">
+<link rel="stylesheet" href="../css/08-code-atlas.css">
+<link rel="stylesheet" href="../css/09-labore.css">
+<link rel="stylesheet" href="../css/10-riff-grundgeruest.css">
+<link rel="stylesheet" href="../css/11-einfache-sprache.css">
+<link rel="stylesheet" href="../css/12-quallen.css">
+<link rel="stylesheet" href="../css/13-unterreiter-und-begleiter.css">
+<link rel="stylesheet" href="../css/14-startseite-und-seitenfenster.css">
+<link rel="stylesheet" href="../css/15-riff-unterwasser.css">
+<link rel="stylesheet" href="../css/16-logo-und-tauchknopf.css">
+<link rel="stylesheet" href="../css/17-extras.css">
+<link rel="stylesheet" href="../css/18-smartphone.css">
+<link rel="stylesheet" href="../css/19-fusszeile-und-sprache.css">
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <a class="home" href="#start" aria-label="Startseite">
+        <svg viewBox="0 0 64 64" aria-hidden="true" class="logo">
+          <defs>
+            <linearGradient id="jq-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#5ec8e5"/><stop offset="1" stop-color="#a9f838"/></linearGradient>
+            <linearGradient id="jq-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="url(#jq-bg)"/>
+          <rect width="64" height="64" rx="18" fill="url(#jq-gloss)"/>
+          <g class="logo-jelly">
+            <path d="M16 32c0-9 7-16 16-16s16 7 16 16c0 2-1.5 3-3 3H19c-1.5 0-3-1-3-3z" fill="#fff"/>
+            <path d="M22 37c0 6-3 8-3 12M28 37c0 6 2 8 0 13M36 37c0 6-2 8 0 13M42 37c0 6 3 8 3 12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="27" cy="27" r="2.3" fill="#4c3fb0"/><circle cx="37" cy="27" r="2.3" fill="#4c3fb0"/>
+            <path d="M29.5 30.5q2.5 2 5 0" stroke="#4c3fb0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <b>jellyqda <span class="q">drift &amp; play</span></b>
+      </a>
+      <span class="grow"></span>
+      <div class="lvl" id="lvl"></div>
+      <button class="iconbtn" id="helpbtn" type="button" aria-label="So funktioniert drift &amp; play" title="So funktioniert drift &amp; play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg>
+      </button>
+      <button class="iconbtn" id="infobtn" type="button" aria-label="Stand des Repositorys" title="Stand des Repositorys">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6M18 11.2c0 3-4 3.4-10.2 5.6"/></svg>
+      </button>
+      <button class="iconbtn" id="savebtn" type="button" aria-label="Fortschritt sichern" title="Fortschritt sichern">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+      </button>
+      <!-- Sprache: zur gleichen Ansicht in der anderen Sprache (js/core/08-rahmen.js hängt den #hash an) -->
+      <a class="iconbtn langbtn" id="langbtn" href="../" hreflang="en" lang="en" aria-label="English version" title="English version">EN</a>
+      <button class="iconbtn" id="themebtn" type="button" aria-label="Hell oder dunkel umschalten">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect class="tw" x="2" y="2" width="60" height="60" rx="16"/>
+          <g class="tbubs"><circle cx="14" cy="50" r="2.4"/><circle cx="50" cy="44" r="1.8"/><circle cx="46" cy="56" r="1.5"/></g>
+          <g class="tj"><g class="tj-in">
+            <path d="M16 30c0-9 7-16 16-16s16 7 16 16c0 2-1.5 3-3 3H19c-1.5 0-3-1-3-3z" class="tbell"/>
+            <path d="M22 35c0 6-3 8-3 12M28 35c0 6 2 8 0 13M36 35c0 6-2 8 0 13M42 35c0 6 3 8 3 12" class="ttent"/>
+            <circle cx="27" cy="25" r="2.3" class="teye"/><circle cx="37" cy="25" r="2.3" class="teye"/>
+          </g></g>
+        </svg>
+      </button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Bereiche">
+      <a href="#start" data-t="start">Start</a>
+      <a href="#baum" data-t="baum">Skill-Riff</a>
+      <a href="#quallen" data-t="quallen">Quallen <b class="nbadge" id="hbadge" hidden></b></a>
+      <a href="#atlas" data-t="atlas">Code-Atlas</a>
+      <a href="#spiel" data-t="spiel">Spielwiese</a>
+      <a href="#glossar" data-t="glossar">Glossar</a>
+    </nav>
+  </div>
+</header>
+<nav class="bnav" id="bnav" aria-label="Hauptbereiche"><a href="#start" data-t="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Start</span></a><a href="#baum" data-t="baum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l3.5 2v4L12 11 8.5 9V5zM6 13l3.5 2v4L6 21l-3.5-2v-4zM18 13l3.5 2v4L18 21l-3.5-2v-4z"/></svg><span>Skills</span></a><a href="#quallen" data-t="quallen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 7 0 0 1 16 0z"/><path d="M7 12c0 4-1 5-1 8M12 12c0 4 1 5 0 8M17 12c0 4 1 5 1 8"/></svg><span>Quallen</span><b class="nbadge" id="hbadge2" hidden></b></a><a href="#atlas" data-t="atlas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg><span>Atlas</span></a><a href="#spiel" data-t="spiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="10" rx="5"/><path d="M8 11v4M6 13h4"/><circle cx="16" cy="12" r=".8" fill="currentColor"/><circle cx="17.5" cy="14.5" r=".8" fill="currentColor"/></svg><span>Spiel</span></a><a href="#glossar" data-t="glossar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span>Glossar</span></a></nav>
+<main id="app"><div class="panel">jellyqda drift &amp; play wird geladen …</div></main>
+<!-- Fußzeile wie bei Assistenz und Converter -->
+<footer class="foot">jellyqda ist frei (MIT) und läuft komplett offline · <a href="https://thedivingshellyfish.github.io/jellyqda/de/">Projektseite</a> · <a href="https://github.com/thedivingshellyfish/jellyqda">GitHub</a> · <a href="https://github.com/thedivingshellyfish/jellyqda/blob/main/docs/wiki/de/Home.md">Wiki</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-converter/de/">Converter</a> · <a href="https://thedivingshellyfish.github.io/jellyqda-assistant/de/">Assistenz</a> · <a href="https://github.com/thedivingshellyfish/jellyqda-drift-and-play">drift &amp; play auf GitHub</a> · <button type="button" class="linkbtn" id="privbtn">Datenschutz</button> · <a class="langlink" href="../" hreflang="en" lang="en">English</a></footer>
+
+<!-- 0. Sprache: T() und die englischen Texte (vor allem anderen) -->
+<script src="../js/core/00-sprache.js"></script>
+<script src="../js/core/00-en.js"></script>
+
+<!-- 1. Daten und Inhalte -->
+<script src="../data/jq-data.js"></script>
+<script src="../content/grundlagen.js"></script>
+<script src="../content/jellyqda.js"></script>
+<script src="../content/einfach.js"></script>
+<script src="../content/en/inhalte.js"></script>
+
+<!-- 2. Kern -->
+<script src="../js/core/01-helfer.js"></script>
+<script src="../js/core/02-index.js"></script>
+<script src="../js/core/03-fortschritt.js"></script>
+<script src="../js/core/04-syntax.js"></script>
+<script src="../js/core/05-markdown.js"></script>
+<script src="../js/core/06-quiz.js"></script>
+<script src="../js/core/07-auto-fragen.js"></script>
+<script src="../js/core/08-rahmen.js"></script>
+
+<!-- 6. Ansichten -->
+<script src="../js/views/start.js"></script>
+<script src="../js/views/seitenfenster.js"></script>
+<script src="../js/views/skill-riff.js"></script>
+<script src="../js/views/skill.js"></script>
+<script src="../js/views/lektion-schritte.js"></script>
+<script src="../js/views/code-atlas-dateien.js"></script>
+<script src="../js/views/code-atlas-funktionen.js"></script>
+<script src="../js/views/code-atlas-bruecke.js"></script>
+<script src="../js/views/code-atlas-tests.js"></script>
+<script src="../js/views/spielwiese-labore.js"></script>
+<script src="../js/views/spielwiese-training.js"></script>
+<script src="../js/views/spielwiese-spiele.js"></script>
+<script src="../js/views/glossar.js"></script>
+
+<!-- 3. Labore -->
+<script src="../js/labs/00-gemeinsam.js"></script>
+<script src="../js/labs/git.js"></script>
+<script src="../js/labs/sql.js"></script>
+<script src="../js/labs/regex.js"></script>
+<script src="../js/labs/js-konsole.js"></script>
+<script src="../js/labs/css.js"></script>
+<script src="../js/labs/offset.js"></script>
+<script src="../js/labs/undo.js"></script>
+<script src="../js/labs/abfrage.js"></script>
+<script src="../js/labs/kappa.js"></script>
+
+<!-- 4. Quallen -->
+<script src="../js/games/00-zustand.js"></script>
+<script src="../js/games/qualle-svg.js"></script>
+<script src="../js/games/minispiele.js"></script>
+<script src="../js/games/aufzucht.js"></script>
+<script src="../js/games/fuettern.js"></script>
+<script src="../js/games/ansichten.js"></script>
+<script src="../js/games/join-spiel.js"></script>
+<script src="../js/games/schwaerme.js"></script>
+
+<!-- 5. Lernspiele (Tiefenmeter, Muscheln, Strömung, Bug-Jagd, Erklär-Werkstatt, Reise, Expedition, R-Konsole) -->
+<script src="../js/extras/tiefe.js"></script>
+<script src="../js/extras/muscheln.js"></script>
+<script src="../js/extras/stroemung.js"></script>
+<script src="../js/extras/bug-jagd.js"></script>
+<script src="../js/extras/erklaer-werkstatt.js"></script>
+<script src="../js/extras/reise-des-klicks.js"></script>
+<script src="../js/extras/expedition.js"></script>
+<script src="../js/extras/r-konsole.js"></script>
+
+<!-- 7. Start der App (immer zuletzt) -->
+<script src="../js/router.js"></script>

@@ -9,7 +9,7 @@
 "use strict";
 
 function vGloss() {
-  var el = view('<div class="stack narrow"><div><h1 style="margin:0;font-size:28px">Glossar</h1><p class="muted" style="margin:2px 0 0">' + C.glossary.length + ' Begriffe aus Methodik und Code.</p></div><input type="search" id="gq" placeholder="Begriff suchen …" aria-label="Glossar durchsuchen"><div class="panel" id="gl"></div></div>', "glossar");
+  var el = view(T('<div class="stack narrow"><div><h1 style="margin:0;font-size:28px">Glossar</h1><p class="muted" style="margin:2px 0 0">') + C.glossary.length + T(' Begriffe aus Methodik und Code.</p></div><input type="search" id="gq" placeholder="Begriff suchen …" aria-label="Glossar durchsuchen"><div class="panel" id="gl"></div></div>'), "glossar");
   var box = el.querySelector("#gl"), q = el.querySelector("#gq");
   function draw() {
     var t = q.value.toLowerCase();

@@ -16,6 +16,8 @@ function seeded(seed) { return function () { seed = (seed * 1664525 + 1013904223
 function dailyQuestions() {
   var key = dayKey(), rnd = seeded(hashStr(key)), pool = handQs().filter(function (q) { return !q.t || q.t === "in"; });
   var out = [];
+  // English page: few lessons are translated yet, so automatic questions fill up the pool
+  if (pool.length < 30) pool = pool.concat(autoQs(30 - pool.length, rnd));
   while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(rnd() * pool.length), 1)[0]);
   return out;
 }
@@ -29,16 +31,16 @@ function dailyStreak() {
 }
 function dailyCard() {
   var done = (S.daily || {})[dayKey()], st = dailyStreak();
-  return '<a class="panel daily' + (done ? " done" : "") + '" href="#stroemung"><div class="daily-wave" aria-hidden="true"></div><div style="min-width:0"><div class="eyebrow">Tägliche Strömung</div><b>' + (done ? "Heute geschafft: " + done.ok + " / 3 richtig" : "3 Fragen treiben heute ins Riff") + '</b><div class="small muted">' + (st ? "Serie: " + st + " Tag" + (st > 1 ? "e" : "") + " in Folge" : "Starte heute eine Serie!") + '</div></div><span class="btn small' + (done ? "" : " primary") + '">' + (done ? "Ansehen" : "Los") + "</span></a>";
+  return '<a class="panel daily' + (done ? " done" : "") + T('" href="#stroemung"><div class="daily-wave" aria-hidden="true"></div><div style="min-width:0"><div class="eyebrow">Tägliche Strömung</div><b>') + (done ? T("Heute geschafft: ") + done.ok + T(" / 3 richtig") : T("3 Fragen treiben heute ins Riff")) + '</b><div class="small muted">' + (st ? T("Serie: ") + st + (st > 1 ? T(" Tage") : T(" Tag")) + T(" in Folge") : T("Starte heute eine Serie!")) + '</div></div><span class="btn small' + (done ? "" : " primary") + '">' + (done ? T("Ansehen") : T("Los")) + "</span></a>";
 }
 function vDaily() {
   S.daily = S.daily || {};
   var key = dayKey(), done = S.daily[key], st = dailyStreak();
-  var el = view('<div class="stack narrow"><div><h1 style="margin:0;font-size:28px">Tägliche Strömung</h1><p class="muted" style="margin:2px 0 0">Jeden Tag drei Fragen. Jede richtige Antwort gibt 5 XP, dazu ein Serien-Bonus von 2 XP pro Tag in Folge (höchstens 20).</p></div>' +
-    '<div class="kpis"><div class="kpi"><b>' + st + '</b><span>Tage in Folge</span></div><div class="kpi"><b>' + Object.keys(S.daily).length + "</b><span>Tage insgesamt</span></div></div>" +
+  var el = view(T('<div class="stack narrow"><div><h1 style="margin:0;font-size:28px">Tägliche Strömung</h1><p class="muted" style="margin:2px 0 0">Jeden Tag drei Fragen. Jede richtige Antwort gibt 5 XP, dazu ein Serien-Bonus von 2 XP pro Tag in Folge (höchstens 20).</p></div>') +
+    '<div class="kpis"><div class="kpi"><b>' + st + T('</b><span>Tage in Folge</span></div><div class="kpi"><b>') + Object.keys(S.daily).length + T("</b><span>Tage insgesamt</span></div></div>") +
     '<section class="panel" id="dq"></section></div>', "spiele");
   var box = el.querySelector("#dq");
-  if (done) { box.innerHTML = '<p style="margin:0"><b>Heute schon geschafft: ' + done.ok + " von 3.</b> Morgen treiben neue Fragen herein. Du kannst die heutigen zum Üben trotzdem wiederholen (ohne XP).</p>" + '<button class="btn" type="button" id="again" style="margin-top:10px">Zum Üben wiederholen</button>'; box.querySelector("#again").onclick = function () { runQuiz(box, dailyQuestions(), {}); }; return; }
+  if (done) { box.innerHTML = T('<p style="margin:0"><b>Heute schon geschafft: ') + done.ok + T(" von 3.</b> Morgen treiben neue Fragen herein. Du kannst die heutigen zum Üben trotzdem wiederholen (ohne XP).</p>") + T('<button class="btn" type="button" id="again" style="margin-top:10px">Zum Üben wiederholen</button>'); box.querySelector("#again").onclick = function () { runQuiz(box, dailyQuestions(), {}); }; return; }
   runQuiz(box, dailyQuestions(), {
     passText: function () { return ""; },
     onDone: function (sc) {
@@ -46,7 +48,7 @@ function vDaily() {
       S.daily[key] = { ok: ok, at: Date.now() };
       var bonus = Math.min(20, dailyStreak() * 2);
       S.train = (S.train || 0) + ok * 5 + bonus; save();
-      box.querySelector(".result").insertAdjacentHTML("beforeend", '<p class="check ok">+' + (ok * 5 + bonus) + " XP (davon " + bonus + " Serien-Bonus). Serie: " + dailyStreak() + " Tag(e).</p>");
+      box.querySelector(".result").insertAdjacentHTML("beforeend", '<p class="check ok">+' + (ok * 5 + bonus) + T(" XP (davon ") + bonus + T(" Serien-Bonus). Serie: ") + dailyStreak() + T(" Tag(e).</p>"));
     }
   });
 }
