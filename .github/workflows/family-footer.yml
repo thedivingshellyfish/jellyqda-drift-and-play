@@ -1,0 +1,31 @@
+# Keeps the jellyqda family footer of drift & play up to date.
+# drift & play is published straight from the repository (no build step), so
+# this workflow updates index.html and de/index.html with the current footer
+# from the jellyqda repository (tools/family_footer.py) and commits the change
+# if there is one; GitHub Pages then publishes it as usual.
+name: family footer
+
+on:
+  schedule:
+    - cron: "47 4 * * 1"   # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  footer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update the family footer
+        run: python3 tools/family_footer.py drift index.html de/index.html
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet; then echo "Footer is up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Family footer: update from the jellyqda repository"
+          git push
