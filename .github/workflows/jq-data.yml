@@ -1,0 +1,42 @@
+# Keeps data/jq-data.js (what drift & play knows about jellyqda: files,
+# functions, source code, tests, version) up to date with jellyqda's main.
+# drift & play is published straight from the repository, so this workflow
+# rebuilds the data (tools/build_data.py) and commits it if jellyqda has
+# changed; GitHub Pages then publishes it as usual. Lesson texts are not
+# changed: tools/bug_check.js reports bug hunt cases whose code is gone.
+name: jellyqda data
+
+on:
+  schedule:
+    - cron: "23 5 * * *"   # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone jellyqda (full history, the data count its commits)
+        run: git clone --quiet --filter=blob:none https://github.com/thedivingshellyfish/jellyqda.git "$RUNNER_TEMP/jellyqda"
+
+      - name: Build data/jq-data.js
+        run: python3 tools/build_data.py "$RUNNER_TEMP/jellyqda" data/jq-data.js
+
+      - name: Bug hunt cases still in the code?
+        run: node tools/bug_check.js
+        continue-on-error: true    # a warning, not a reason to keep old data
+
+      - name: Commit if jellyqda changed
+        run: |
+          strip() { sed 's/"built":"[0-9-]*"//'; }
+          if [ "$(git show HEAD:data/jq-data.js | strip)" = "$(strip < data/jq-data.js)" ]; then
+            echo "jellyqda unchanged."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Data: jellyqda $(git -C "$RUNNER_TEMP/jellyqda" log -1 --format='%h (%cs)')" data/jq-data.js
+          git push
