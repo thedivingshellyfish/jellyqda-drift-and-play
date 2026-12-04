@@ -41,11 +41,13 @@ python3 -m http.server 8000
 # dann im Browser: http://localhost:8000/de/  (englisch: http://localhost:8000/)
 ```
 
-Alles läuft offline, auch die Schriften liegen im Projekt (`fonts/`, OFL-Lizenz). Nur zwei Dinge
-kommen aus dem Netz, und nur wenn du sie öffnest: für das SQL-Labor die Bibliothek
-[sql.js](https://github.com/sql-js/sql.js) (jsDelivr bzw. Cloudflare cdnjs) und für die R-Konsole
-[webR](https://docs.r-wasm.org/webr/) (jsDelivr, ca. 30 MB beim ersten Start). Ohne Netz sagen
-SQL-Labor und R-Konsole Bescheid.
+Alles läuft offline und nichts kommt von fremden Servern: Die Schriften liegen im Projekt
+(`fonts/`, OFL-Lizenz), ebenso die Bibliotheken für das SQL-Labor
+([sql.js](https://github.com/sql-js/sql.js) 1.8.0) und die R-Konsole
+([webR](https://docs.r-wasm.org/webr/) 0.5.9, ca. 45 MB beim ersten Start) in `vendor/`.
+Die R-Konsole braucht einen Server (Weg 2 oben oder GitHub Pages); direkt von der Festplatte
+geöffnet (`file://`) erlaubt der Browser webR nicht. Die Bibliotheken erzeugt
+`bash tools/vendor_libs.sh` aus den npm-Paketen und prüft dabei deren SHA-512.
 
 **Datenschutz:** keine Cookies, kein Tracking; der Spielstand bleibt im `localStorage` des Browsers.
 Auf GitHub Pages speichert GitHub beim Aufruf aus Sicherheitsgründen die IP-Adresse. Der Hinweis
@@ -124,10 +126,12 @@ jellyqda-drift-and-play/
 ├── data/
 │   ├── jq-data.js             AUTOMATISCH erzeugt aus dem jellyqda-Repository (nicht von Hand ändern)
 │   └── JELLYQDA-LICENSE       Lizenz von jellyqda (MIT), weil jq-data.js dessen Quelltext enthält
+├── vendor/                    sql.js und webR, ERZEUGT von tools/vendor_libs.sh (siehe vendor/README.md)
 ├── tools/
 │   ├── build_data.py          erzeugt data/jq-data.js
 │   ├── build_de.py            erzeugt de/index.html aus index.html
-│   └── i18n_check.js          findet Texte ohne englische Fassung
+│   ├── i18n_check.js          findet Texte ohne englische Fassung
+│   └── vendor_libs.sh         lädt sql.js und webR (npm, Hash geprüft) nach vendor/
 └── docs/screenshots/          Bilder für diese README
 ```
 
