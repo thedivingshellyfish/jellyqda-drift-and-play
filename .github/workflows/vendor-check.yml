@@ -1,0 +1,50 @@
+# Checks vendor/ (webR, sql.js): every file is exactly what
+# tools/vendor_libs.sh makes from the npm packages (pinned SHA-512), the
+# versions in the JavaScript match the folders, and no script or page loads
+# anything from a CDN again. Commits nothing; it only fails if something is off.
+name: vendor check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 5 1 * *"   # monthly: are the npm tarballs still the same?
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checksums of the committed files
+        run: cd vendor && sha256sum --quiet -c SHA256SUMS
+
+      - name: Rebuild from npm and compare
+        run: |
+          bash tools/vendor_libs.sh
+          if [ -n "$(git status --porcelain vendor)" ]; then
+            git status --short vendor
+            echo "::error::vendor/ differs from what tools/vendor_libs.sh makes. Run it and commit vendor/."
+            exit 1
+          fi
+
+      - name: Versions in the code match the folders
+        run: |
+          w=$(sed -n 's/^var WEBR_VERSION = "\(.*\)";/\1/p' js/extras/r-konsole.js)
+          s=$(sed -n 's/^var SQLJS_VERSION = "\(.*\)";/\1/p' js/labs/sql.js)
+          test -f "vendor/webr-$w/webr.js"   || { echo "::error::vendor/webr-$w/ missing (js/extras/r-konsole.js)"; exit 1; }
+          test -f "vendor/sql.js-$s/sql-asm.js" || { echo "::error::vendor/sql.js-$s/ missing (js/labs/sql.js)"; exit 1; }
+          echo "webR $w, sql.js $s: ok"
+
+      - name: No CDN in the code
+        run: |
+          if grep -rnE 'https?://(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|unpkg\.com|webr\.r-wasm\.org|fonts\.googleapis\.com|fonts\.gstatic\.com)' \
+               index.html de/index.html js css content; then
+            echo "::error::A page or script loads from a third-party host again (see above)."
+            exit 1
+          fi
