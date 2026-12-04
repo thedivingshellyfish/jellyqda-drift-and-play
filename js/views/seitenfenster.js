@@ -38,7 +38,7 @@ function sheetHelp() {
     // Datenschutz: was die Seite speichert und wohin sie Verbindungen aufbaut
     T("<li id=\"datenschutz\"><b>Datenschutz</b>Keine Cookies, kein Tracking, keine Analyse. Dein Spielstand liegt nur im Speicher dieses Browsers (<code>localStorage</code>) und wird nie an einen Server geschickt. ") +
     T("Die Seite liegt bei <a href=\"https://docs.github.com/de/pages/getting-started-with-github-pages/about-github-pages#data-collection\">GitHub Pages</a> (GitHub, Inc., USA): GitHub speichert beim Aufruf aus Sicherheitsgründen deine IP-Adresse – darauf haben wir keinen Einfluss (<a href=\"https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement\">Datenschutzerklärung von GitHub</a>). ") +
-    T("Die Schriften liegen im Projekt, es gibt keine Anfrage an Google. Nur wenn du das <strong>SQL-Labor</strong> oder die <strong>R-Konsole</strong> öffnest, lädt die Seite dafür Programmbibliotheken von jsDelivr bzw. Cloudflare (cdnjs); diese Anbieter sehen dabei deine IP-Adresse. Fragen: jellyqda {@} systemli.org</li></ul>"));
+    T("Die Schriften liegen im Projekt, es gibt keine Anfrage an Google. Auch die Programmbibliotheken für das <strong>SQL-Labor</strong> (sql.js) und die <strong>R-Konsole</strong> (webR) liegen im Projekt: Die Seite fragt bei keinem anderen Anbieter an. Fragen: jellyqda {@} systemli.org</li></ul>"));
 }
 function sheetSave() {
   openSheet(T("Fortschritt sichern"), T('<p class="small muted" style="margin-top:0">Dein Fortschritt liegt nur in diesem Browser. Kopiere ihn als Text, um ihn zu sichern oder auf ein anderes Gerät zu übertragen.</p>') +

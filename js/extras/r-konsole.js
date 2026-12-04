@@ -2,15 +2,19 @@
    jellyqda drift & play  ·  js/extras/r-konsole.js
    --------------------------------------------------------------------------
    R-Konsole (Idee 2): echtes R im Browser mit webR (R als WebAssembly).
-   Läuft offline, sobald webR einmal geladen ist (ca. 30 MB beim ersten Mal).
+   webR liegt im Repository (vendor/webr-<Version>/, erzeugt von
+   tools/vendor_libs.sh): keine Anfrage an ein CDN, läuft auch offline.
+   Beim ersten Start lädt der Browser ca. 45 MB von derselben Adresse.
 
    Grenzen: jellyqda selbst braucht Pakete mit C-Code (RSQLite, pdftools …)
    und lässt sich hier nicht installieren. Aber einige echte jellyqda-Funktionen
    brauchen nur Basis-R. Die lädt der Knopf „Echte jellyqda-Helfer laden“
    direkt aus dem Quelltext (data/jq-data.js) in die Konsole.
 
-   Hinweis: In der claude.ai-Vorschau blockiert der Browser das Nachladen von
-   webR. Lokal (index.html öffnen) und auf GitHub Pages funktioniert es.
+   Hinweis: webR braucht einen Web-Worker und dynamisches import(). Beides
+   erlaubt der Browser nicht für Dateien, die direkt von der Festplatte
+   (file://) geöffnet werden: dann einen kleinen lokalen Server starten
+   (python3 -m http.server). Auf GitHub Pages funktioniert es.
 
    Stellt bereit: vRConsole, R_PRESETS, R_REAL_FNS
    Braucht:       core/* (view, esc, codeBlock, srcLines, fnByName)
@@ -18,7 +22,9 @@
 "use strict";
 
 var WEBR_VERSION = "0.5.9";
-var WEBR_BASE = "https://cdn.jsdelivr.net/npm/webr@" + WEBR_VERSION + "/dist/";
+// Absolut aus der Adresse dieses Skripts (js/extras/), damit es aus
+// index.html und de/index.html gleich funktioniert
+var WEBR_BASE = new URL("../../vendor/webr-" + WEBR_VERSION + "/", document.currentScript.src).href;
 var webRPromise = null;
 
 // Echte jellyqda-Funktionen, die nur Basis-R brauchen
@@ -38,7 +44,8 @@ function loadWebR() {
   if (webRPromise) return webRPromise;
   // webr.js ist die Browser-Version (webr.mjs ist für Node gedacht)
   webRPromise = import(WEBR_BASE + "webr.js").then(function (mod) {
-    var w = new mod.WebR({ baseUrl: WEBR_BASE, interactive: false });
+    // repoUrl: auch install.packages() fragt nicht bei repo.r-wasm.org an
+    var w = new mod.WebR({ baseUrl: WEBR_BASE, repoUrl: WEBR_BASE + "repo/", interactive: false });
     return w.init().then(function () { return w; });
   });
   webRPromise.catch(function () { webRPromise = null; });
@@ -58,11 +65,13 @@ function vRConsole() {
   var st = el.querySelector("#rs"), out = el.querySelector("#ro"), ta = el.querySelector("#rc"), runB = el.querySelector("#rrun"), realB = el.querySelector("#rreal"), loadB = el.querySelector("#rload");
   function ready(w) { st.innerHTML = T('<span class="check ok">R läuft.</span> ') + esc(w.version || "webR " + WEBR_VERSION); runB.disabled = false; realB.disabled = false; loadB.hidden = true; }
   function start() {
-    loadB.disabled = true; st.textContent = T("Lade R (beim ersten Mal ca. 30 MB, das dauert etwas) …");
+    loadB.disabled = true; st.textContent = T("Lade R (beim ersten Mal ca. 45 MB, das dauert etwas) …");
     loadWebR().then(ready, function (e) {
       loadB.disabled = false;
       st.innerHTML = T('<span class="check no">R konnte nicht geladen werden.</span>');
-      out.innerHTML = '<span class="err">' + esc(e && e.message || e) + T('</span>\n\nDas passiert in der claude.ai-Vorschau, weil sie das Nachladen von webR blockiert, oder wenn du offline bist. Öffne die App lokal (index.html) oder über GitHub Pages, dann klappt es.');
+      out.innerHTML = '<span class="err">' + esc(e && e.message || e) + (location.protocol === "file:" ?
+        T('</span>\n\nDie Seite ist direkt von der Festplatte geöffnet (file://). Dafür erlaubt der Browser R nicht. Starte im Ordner einen kleinen Server: python3 -m http.server 8000 und öffne http://localhost:8000.') :
+        T('</span>\n\nDas passiert in Vorschauen, die das Nachladen von webR blockieren (z. B. in claude.ai). Über GitHub Pages oder einen lokalen Server (python3 -m http.server) klappt es.'));
     });
   }
   loadB.onclick = start;

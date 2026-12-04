@@ -9,15 +9,19 @@
    ========================================================================== */
 "use strict";
 
+var SQLJS_VERSION = "1.8.0";
+var SQLJS_URL = new URL("../../vendor/sql.js-" + SQLJS_VERSION + "/sql-asm.js", document.currentScript.src).href;
 var sqlPromise = null;
 function loadSqlJs() {
   if (sqlPromise) return sqlPromise;
-  var urls = ["https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-asm.js", "https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-asm.js"];
+  // sql.js liegt im Repository (vendor/, erzeugt von tools/vendor_libs.sh):
+  // keine Anfrage an ein CDN, läuft offline und auch von file://
+  var urls = [SQLJS_URL];
   sqlPromise = new Promise(function (resolve, reject) {
     var i = 0;
     (function next() {
       if (window.initSqlJs) return window.initSqlJs().then(resolve, reject);
-      if (i >= urls.length) return reject(new Error(T("sql.js konnte nicht geladen werden (offline?)")));
+      if (i >= urls.length) return reject(new Error(T("sql.js konnte nicht geladen werden (Ordner vendor/ fehlt?)")));
       var s = document.createElement("script"); s.src = urls[i++];
       s.onload = function () { window.initSqlJs ? window.initSqlJs().then(resolve, reject) : next(); };
       s.onerror = next; document.head.appendChild(s);
@@ -111,7 +115,7 @@ LABS.sql = function (host) {
   var D = window.JQ, db = null, runs = 0, out = host.querySelector("#so"), status = host.querySelector("#ss"), ta = host.querySelector("#sq");
   host.querySelector("#sch").innerHTML = L().codeBlock({ code: D.sql.join("\n\n"), lang: "sql", nums: false });
   function init(SQL) { db = new SQL.Database(); db.run("PRAGMA foreign_keys = ON;"); db.exec(D.sql.join("\n")); db.exec(demoSql()); status.textContent = T("Bereit: ") + DEMO.sources.length + T(" Dokumente, ") + DEMO.codes.length + T(" Codes, ") + DEMO.codings.length + T(" Codings."); }
-  loadSqlJs().then(function (SQL) { init(SQL); host._SQL = SQL; run(true); walk(); }, function (e) { status.textContent = ""; out.innerHTML = T('<div class="panel small">Das SQL-Labor braucht die Bibliothek sql.js aus dem Internet (') + esc(e.message) + T('). Das Schema unten kannst du trotzdem lesen.</div>'); });
+  loadSqlJs().then(function (SQL) { init(SQL); host._SQL = SQL; run(true); walk(); }, function (e) { status.textContent = ""; out.innerHTML = T('<div class="panel small">Das SQL-Labor konnte die Bibliothek sql.js nicht laden (') + esc(e.message) + T('). Das Schema unten kannst du trotzdem lesen.</div>'); });
   function table(r) {
     return '<div class="scroll-x" style="margin-bottom:10px"><table class="t"><thead><tr>' + r.columns.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       r.values.slice(0, 200).map(function (row) { return "<tr>" + row.map(function (v) { return "<td class='small' style='white-space:pre-wrap;max-width:420px'>" + (v === null ? "<span class='muted'>NULL</span>" : esc(v)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
