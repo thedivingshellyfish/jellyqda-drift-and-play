@@ -236,7 +236,7 @@ JQC_EN_LESSON("g-pkg", {
   lesson: `
 jellyqda is an **R package**. A package has a fixed folder structure that R knows:
 
-- [[DESCRIPTION]]: name, version (\`0.10.0\`), author, licence and the **dependencies**. Under \`Imports\` are packages that must always be installed (DBI, RSQLite, digest, jsonlite …). Under \`Suggests\` are optional ones such as \`shiny\` or \`readxl\`.
+- [[DESCRIPTION]]: name, version (e.g. \`0.11.0\`), author, licence and the **dependencies**. Under \`Imports\` are packages that must always be installed (DBI, RSQLite, digest, jsonlite … and since 0.11.0 also \`shiny\` and \`readxl\`, so that the app runs right after installing). Under \`Suggests\` are optional ones only needed for development, such as \`testthat\` for the tests or \`knitr\` for the vignette.
 - **R/**: all the R code. R allows ==no subfolders== here. That is why the app files have the prefix \`app_\` and the translations the prefix \`i18n_\`.
 - [[NAMESPACE]]: which functions are exported. This file is created **automatically** by roxygen2 (first line: “do not edit by hand”).
 - **man/**: help pages (\`?qda_open\`), also created by roxygen2.
@@ -270,7 +270,7 @@ For end users there is [[install_jellyqda.R]], a script that installs all depend
     { q: "How is the file NAMESPACE created?", o: ["Written by hand", "Automatically by roxygen2 from the @export tags", "By Git", "Every time the app starts"], a: 1, w: "devtools::document() reads the #' comments and writes NAMESPACE and man/." },
     { q: "What does `@noRd` mean in a roxygen block?", o: ["The function is not exported and gets no help page", "The function is outdated", "The function uses no database", "The function does not run on Windows"], a: 0, w: "jellyqda marks internal helpers with it." },
     { q: "Where are the CSS and JS files of the app after installation?", o: ["In R/", "In the folder app/www of the installed package (from inst/app/www)", "In the project folder", "On the internet"], a: 1, w: "inst/ is installed 1:1, without the inst/. system.file() finds the path." },
-    { q: "Which dependency is listed under Suggests (optional) instead of Imports?", o: ["RSQLite", "DBI", "shiny", "jsonlite"], a: 2, w: "The R API also works without shiny. Only qda_app() needs it." }
+    { q: "Which dependency is listed under Suggests (optional) instead of Imports?", o: ["RSQLite", "DBI", "testthat", "jsonlite"], a: 2, w: "Only those who run the tests need testthat. shiny was optional up to 0.10.0, but since 0.11.0 it is under Imports: the app should run right after install.packages()." }
   ]
 });
 

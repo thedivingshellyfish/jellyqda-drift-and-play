@@ -261,7 +261,7 @@ f <- function(unit = c("segment", "document")) {
   lesson: `
 jellyqda ist ein **R-Paket**. Ein Paket hat eine feste Ordnerstruktur, die R kennt:
 
-- [[DESCRIPTION]]: Name, Version (\`0.10.0\`), Autorin, Lizenz und die **Abhängigkeiten**. Unter \`Imports\` stehen Pakete, die immer installiert sein müssen (DBI, RSQLite, digest, jsonlite …). Unter \`Suggests\` stehen optionale wie \`shiny\` oder \`readxl\`.
+- [[DESCRIPTION]]: Name, Version (z. B. \`0.11.0\`), Autorin, Lizenz und die **Abhängigkeiten**. Unter \`Imports\` stehen Pakete, die immer installiert sein müssen (DBI, RSQLite, digest, jsonlite … und seit 0.11.0 auch \`shiny\` und \`readxl\`, damit die App gleich nach der Installation läuft). Unter \`Suggests\` stehen optionale, die nur zum Entwickeln gebraucht werden, etwa \`testthat\` für die Tests oder \`knitr\` für die Anleitung.
 - **R/**: der gesamte R-Code. R erlaubt hier ==keine Unterordner==. Deshalb tragen die App-Dateien das Präfix \`app_\` und die Übersetzungen das Präfix \`i18n_\`.
 - [[NAMESPACE]]: welche Funktionen exportiert werden. Diese Datei wird **automatisch** von roxygen2 erzeugt (erste Zeile: „do not edit by hand“).
 - **man/**: Hilfeseiten (\`?qda_open\`), ebenfalls von roxygen2 erzeugt.
@@ -295,7 +295,7 @@ Für Endnutzer gibt es [[install_jellyqda.R]], ein Skript, das alle Abhängigkei
     { q: "Wie entsteht die Datei NAMESPACE?", o: ["Von Hand geschrieben", "Automatisch durch roxygen2 aus den @export-Tags", "Von Git", "Bei jedem Start der App"], a: 1, w: "devtools::document() liest die #'-Kommentare und schreibt NAMESPACE und man/." },
     { q: "Was bedeutet `@noRd` in einem roxygen-Block?", o: ["Die Funktion wird nicht exportiert und bekommt keine Hilfeseite", "Die Funktion ist veraltet", "Die Funktion nutzt keine Datenbank", "Die Funktion läuft nicht unter Windows"], a: 0, w: "jellyqda markiert damit interne Helfer." },
     { q: "Wo liegen nach der Installation die CSS- und JS-Dateien der App?", o: ["In R/", "Im Ordner app/www des installierten Pakets (aus inst/app/www)", "Im Projektordner", "Im Internet"], a: 1, w: "inst/ wird 1:1 installiert, ohne das inst/. system.file() findet den Pfad." },
-    { q: "Welche Abhängigkeit steht unter Suggests (optional) statt Imports?", o: ["RSQLite", "DBI", "shiny", "jsonlite"], a: 2, w: "Die R-API funktioniert auch ohne shiny. Erst qda_app() braucht es." }
+    { q: "Welche Abhängigkeit steht unter Suggests (optional) statt Imports?", o: ["RSQLite", "DBI", "testthat", "jsonlite"], a: 2, w: "testthat braucht nur, wer die Tests laufen lässt. shiny war bis 0.10.0 optional, steht aber seit 0.11.0 unter Imports: Die App soll gleich nach install.packages() laufen." }
   ]
 },
 {
