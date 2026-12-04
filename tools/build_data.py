@@ -35,7 +35,7 @@ def embed(p):
     if re.match(r"^inst/examples/.*\.R$", p): return True
     return p in ("DESCRIPTION", "NAMESPACE", "inst/app/www/README.md", "install_jellyqda.R",
                  ".Rbuildignore", ".gitignore", "inst/rstudio/addins.dcf", "inst/extdata/interview_01.txt",
-                 "data-raw/make_extdata.R", "dev/wiki/build_wiki.sh")
+                 "data-raw/make_extdata.R")
 
 exports = set(re.findall(r"^export\(([^)]+)\)", rd("NAMESPACE"), re.M)) if "NAMESPACE" in files else set()
 

@@ -37,7 +37,7 @@ var BUGS = [
     why: T("In SQL ist NULL nie gleich NULL. Ohne `IFNULL(parent_id, 0)` wären beliebig viele Hauptcodes mit demselben Namen erlaubt.") },
   { file: "R/segments.R", find: "\\\\p{L}[\\\\p{L}\\\\p{N}_-]{0,24}:([ \\t]|$)", bug: "\\\\p{L}[\\\\p{L}\\\\p{N} _-]{0,24}:([ \\t]|$)", skill: "g-regex",
     why: T("Im Original darf das Sprecherkürzel **kein Leerzeichen** enthalten. Mit Leerzeichen würde auch „Er sagte: …“ als neuer Sprecher erkannt.") },
-  { file: "R/export_qdpx.R", find: "r$start - 1L, r$end", bug: "r$start, r$end", skill: "t-export",
+  { file: "R/export_qdpx.R", find: "as.integer(x) - 1L - bom", bug: "as.integer(x) - bom", skill: "t-export",
     why: T("REFI-QDA zählt ab 0, jellyqda ab 1. Ohne „− 1“ wären alle Markierungen in MAXQDA oder NVivo um ein Zeichen verschoben.") }
 ];
 // Passender Ausschnitt: 3 Zeilen vor und 3 nach der Fehlerzeile
