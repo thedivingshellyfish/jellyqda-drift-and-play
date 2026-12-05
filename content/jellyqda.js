@@ -206,7 +206,7 @@ Was hier passiert:
 
 **Lesen**: [[qda_codings]] liefert alle Codings mit dem Text der Stelle. Der Text wird über [[.passages]] aus dem Cache geschnitten, statt den ganzen Dokumenttext per JOIN an jede Zeile zu hängen. Bei Tausenden Codings sparte das Hunderte MB.
 
-**Weitere Funktionen**: [[qda_coding_recode]] (anderer Code), [[qda_coding_set_memo]] (Kommentar), [[qda_coding_delete]], [[qda_segments]] (alle Stellen eines Codes).
+**Weitere Funktionen**: [[qda_coding_recode]] (anderer Code), [[qda_coding_set_memo]] (Kommentar), [[qda_coding_delete]], [[qda_segments]] (alle Stellen eines Codes; trotz des Namens Codings, keine Segmente: die Segmente eines Dokuments liefert \`qda_source_segments()\`).
 
 Probiere im **Offset-Labor**, wie eine Mausauswahl zu \`start\`/\`end\` wird.`,
   quiz: [
