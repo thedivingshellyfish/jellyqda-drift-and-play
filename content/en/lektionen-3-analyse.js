@@ -22,12 +22,15 @@ This is how it works, without a loop:
 
 Example: [100, 200], [150, 250], [300, 310] → blocks [100, 250] and [300, 310] → 151 + 11 = **162** characters.
 
-[[qda_matrix]] is the **code × document matrix**: how often does every code occur in every document? In the app this is the code matrix, whose cells you can click to read the passages ([[inst/app/www/js/09-tables.js]]).`,
+[[qda_matrix]] is the **code × document matrix**: how often does every code occur in every document? In the app this is the code matrix, whose cells you can click to read the passages ([[inst/app/www/js/09-tables.js]]).
+
+**Counting rule:** without an argument, [[qda_matrix]] counts only a code's **own** codings, like the summary grid and \`qda_codes()$n_codings\`. The app's code matrix counts the subcodes of a code too (Σ); on hover it shows both numbers, "own 2 · with subcodes 7", like the code system. \`qda_matrix(subcodes = TRUE)\` gives the same numbers as the app.`,
   quiz: [
     { q: "Codings [1, 10] and [5, 20]. How many characters are coded?", o: ["30", "20", "25", "15"], a: 1, w: "Union [1, 20] = 20 characters." },
     { q: "Codings [1, 10] and [11, 20]. What does .union_len() do?", o: ["Two blocks, 20 characters", "One block (touching), 20 characters", "19 characters", "21 characters"], a: 1, w: "Because of + 1 they merge. The sum is the same anyway." },
     { q: "Codings [1, 5], [3, 4], [10, 12]. Result?", o: ["8", "10", "12", "7"], a: 0, w: "[1, 5] = 5 characters (the inner interval does not count extra) + [10, 12] = 3 → 8." },
-    { q: "What is cummax(c(5, 3, 9, 4))?", o: ["5 3 9 4", "5 5 9 9", "9 9 9 9", "5 8 17 21"], a: 1 }
+    { q: "What is cummax(c(5, 3, 9, 4))?", o: ["5 3 9 4", "5 5 9 9", "9 9 9 9", "5 8 17 21"], a: 1 },
+    { q: "Code A has 2 own codings, its subcode B has 5. What does qda_matrix(subcodes = TRUE) show for A?", o: ["2", "5", "7", "10"], a: 2, w: "With subcodes: 2 + 5 = 7, like the app's code matrix (Σ). Without an argument: 2." }
   ]
 });
 

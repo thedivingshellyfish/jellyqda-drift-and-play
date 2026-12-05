@@ -108,7 +108,7 @@ Probiere das Schema im **SQL-Labor** aus.`,
     { q: "Wo speichert jellyqda die Variablen eines Dokuments (z. B. Alter, Rolle)?", o: ["In einer Tabelle variables", "Als JSON in sources.meta_json", "In codes.description", "Gar nicht"], a: 1, w: "Siehe sources.R: qda_source_set_var() schreibt in meta_json$variables." },
     { q: "Warum benutzt der Index IFNULL(parent_id, 0)?", o: ["Für Geschwindigkeit", "Weil NULL in UNIQUE nie gleich ist; sonst gäbe es doppelte Hauptcodes", "Weil SQLite kein NULL kennt", "Für die Sortierung"], a: 1 },
     { q: "Wie bringt jellyqda alte Projektdateien auf den neuesten Stand?", o: ["Mit einem Konvertierungs-Assistenten", "create_schema() läuft bei jedem Öffnen und ergänzt fehlende Tabellen und Spalten", "Gar nicht, alte Dateien gehen nicht", "Über eine Versionsnummer in der Datei"], a: 1 },
-    { q: "Welche Tabelle hat die Einschränkung UNIQUE (code_id, source_id)?", o: ["codings", "summaries", "memos", "segments"], a: 1, w: "Genau eine Zusammenfassung pro Zelle des Summary Grid." },
+    { q: "Welche Tabelle hat die Einschränkung UNIQUE (code_id, source_id)?", o: ["codings", "summaries", "memos", "segments"], a: 1, w: "Genau eine Zusammenfassung pro Zelle des Summary-Grid." },
     { q: "Was bedeutet CHECK (start >= 1 AND end >= start) in codings?", o: ["Die Datenbank weist unmögliche Positionen selbst zurück", "Ein Test in testthat", "Ein Kommentar", "Eine Sortierung"], a: 0 }
   ]
 },
@@ -269,7 +269,7 @@ Zusätzlich kann **jedes Coding** einen kurzen Kommentar tragen (\`codings.memo\
 
 **Migration alter Projekte**: Frühere Versionen speicherten Textstellen-Memos als Codings mit einem reservierten Code „Memo“. [[.migrate_memo_codings]] wandelt sie beim Öffnen **einmal** um. Im Undo-Verlauf ist dieser Schritt eine **Barriere**: Nichts davor kann rückgängig gemacht werden, weil alte Events auf den entfernten Code verweisen.
 
-**Summary Grid**: [[R/summary.R]] speichert eine Zusammenfassung pro Zelle (Code × Dokument). [[qda_summary_set]] schreibt mit einem **Upsert**: Gibt es die Zelle schon, wird sie aktualisiert, sonst neu angelegt. Dafür sorgt \`UNIQUE (code_id, source_id)\` im Schema.
+**Summary-Grid**: [[R/summary.R]] speichert eine Zusammenfassung pro Zelle (Code × Dokument). [[qda_summary_set]] schreibt mit einem **Upsert**: Gibt es die Zelle schon, wird sie aktualisiert, sonst neu angelegt. Dafür sorgt \`UNIQUE (code_id, source_id)\` im Schema.
 
 **Mayring**: Für die zusammenfassende Inhaltsanalyse hat jedes Coding zusätzlich \`paraphrase\` und \`generalization\` ([[qda_coding_set_summary]] in analysis.R). Der Ablauf: Paraphrase → Generalisierung → Reduktion zu Kategorien.`,
   quiz: [
@@ -451,12 +451,15 @@ So funktioniert es, ohne Schleife:
 
 Beispiel: [100, 200], [150, 250], [300, 310] → Blöcke [100, 250] und [300, 310] → 151 + 11 = **162** Zeichen.
 
-[[qda_matrix]] ist die **Code × Dokument-Matrix**: Wie oft kommt jeder Code in jedem Dokument vor? In der App ist das die Code-Matrix, deren Zellen du anklicken kannst, um die Stellen zu lesen ([[inst/app/www/js/09-tables.js]]).`,
+[[qda_matrix]] ist die **Code × Dokument-Matrix**: Wie oft kommt jeder Code in jedem Dokument vor? In der App ist das die Code-Matrix, deren Zellen du anklicken kannst, um die Stellen zu lesen ([[inst/app/www/js/09-tables.js]]).
+
+**Zählregel:** Ohne Argument zählt [[qda_matrix]] nur die **eigenen** Codings eines Codes, so wie das Summary-Grid und \`qda_codes()$n_codings\`. Die Code-Matrix der App zählt bei Codes mit Subcodes diese mit (Σ); beim Darüberfahren zeigt sie beide Zahlen, „eigene 2 · mit Subcodes 7“, wie das Codesystem. Dieselben Zahlen wie die App liefert \`qda_matrix(subcodes = TRUE)\`.`,
   quiz: [
     { q: "Codings [1, 10] und [5, 20]. Wie viele Zeichen sind codiert?", o: ["30", "20", "25", "15"], a: 1, w: "Vereinigung [1, 20] = 20 Zeichen." },
     { q: "Codings [1, 10] und [11, 20]. Was macht .union_len()?", o: ["Zwei Blöcke, 20 Zeichen", "Ein Block (aneinanderstoßend), 20 Zeichen", "19 Zeichen", "21 Zeichen"], a: 1, w: "Wegen + 1 verschmelzen sie. Die Summe ist ohnehin gleich." },
     { q: "Codings [1, 5], [3, 4], [10, 12]. Ergebnis?", o: ["8", "10", "12", "7"], a: 0, w: "[1, 5] = 5 Zeichen (das innere Intervall zählt nicht extra) + [10, 12] = 3 → 8." },
-    { q: "Was ist cummax(c(5, 3, 9, 4))?", o: ["5 3 9 4", "5 5 9 9", "9 9 9 9", "5 8 17 21"], a: 1 }
+    { q: "Was ist cummax(c(5, 3, 9, 4))?", o: ["5 3 9 4", "5 5 9 9", "9 9 9 9", "5 8 17 21"], a: 1 },
+    { q: "Code A hat 2 eigene Codings, sein Subcode B 5. Was zeigt qda_matrix(subcodes = TRUE) für A?", o: ["2", "5", "7", "10"], a: 2, w: "Mit Subcodes: 2 + 5 = 7, wie die Code-Matrix der App (Σ). Ohne Argument: 2." }
   ]
 },
 {
@@ -802,7 +805,7 @@ jellyqda zählt ab 1 mit inklusivem Ende, REFI ab 0 mit exklusivem Ende. Ein Cod
 
 [[.qdpx_esc]] escaped Text für XML und entfernt Zeichen, die in XML 1.0 verboten sind.
 
-Was REFI nicht kennt (Segmente, Summary Grid, Audit-Trail), wird nicht exportiert. Dein Projekt ist trotzdem **nie eingesperrt**.`,
+Was REFI nicht kennt (Segmente, Summary-Grid, Audit-Trail), wird nicht exportiert. Dein Projekt ist trotzdem **nie eingesperrt**.`,
   quiz: [
     { q: "Ein jellyqda-Coding hat start = 1, end = 10. Welche REFI-Positionen ergibt das?", o: ["start 1, end 10", "start 0, end 10", "start 0, end 9", "start 1, end 11"], a: 1, w: "startPosition = start − 1, endPosition = end." },
     { q: "Was ist eine .qdpx-Datei?", o: ["Eine SQLite-Datei", "Ein ZIP-Archiv mit project.qde (XML) und den Texten", "Ein PDF", "Eine Excel-Datei"], a: 1 },
@@ -1127,7 +1130,7 @@ JQC.glossary = [
   ["Schnappschuss", "Kopie der betroffenen Zeilen vor und nach einer Aktion (details$changes im Event)."],
   ["SQLite", "Datenbank in einer einzigen Datei, ohne Server. Format der .jellyqda-Datei."],
   ["Surrogat-Paar", "Zwei UTF-16-Einheiten für ein Zeichen außerhalb der Grundebene (z. B. Emoji). Grund für jqCpLen."],
-  ["Summary Grid", "Tabelle mit einer Zusammenfassung pro Code × Dokument (summaries)."],
+  ["Summary-Grid", "Tabelle mit einer Zusammenfassung pro Code × Dokument (summaries)."],
   ["tibble", "Moderner data.frame. Rückgabeformat der qda_*()-Funktionen."],
   ["Upsert", "Einfügen oder, falls vorhanden, aktualisieren. Z. B. qda_summary_set."],
   ["Vierfeldertafel", "2×2-Tabelle für einen Code: beide / nur A / nur B / keiner."]
