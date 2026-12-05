@@ -201,7 +201,7 @@ What happens here:
 
 **Reading**: [[qda_codings]] returns all codings with the text of the passage. The text is cut from the cache via [[.passages]], instead of attaching the whole document text to every row with a JOIN. With thousands of codings that saved hundreds of MB.
 
-**More functions**: [[qda_coding_recode]] (another code), [[qda_coding_set_memo]] (comment), [[qda_coding_delete]], [[qda_segments]] (all passages of a code).
+**More functions**: [[qda_coding_recode]] (another code), [[qda_coding_set_memo]] (comment), [[qda_coding_delete]], [[qda_segments]] (all passages of a code; despite its name codings, not segments: the segments of a document come from \`qda_source_segments()\`).
 
 Try out in the **offset lab** how a mouse selection becomes \`start\`/\`end\`.`,
   quiz: [
