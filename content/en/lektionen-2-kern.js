@@ -275,12 +275,13 @@ In addition, **every coding** can carry a short comment (\`codings.memo\`). The 
 
 JQC_EN_LESSON("k-audit", {
   lesson: `
-**Every** action in jellyqda ends with a call to [[log_event]]. The result is a row in the table \`events\`: \`action\` (e.g. \`coding_add\`), \`details\` (JSON) and \`created_at\` (timestamp).
+**Every** action in jellyqda ends with a call to [[log_event]]. The result is a row in the table \`events\`: \`action\` (e.g. \`coding_add\`), \`details\` (JSON) and \`created_at\` (timestamp) – unless the action changed nothing.
 
-{{fn:log_event|33}}
+{{fn:log_event|40}}
 
 What happens here:
 
+- **No change, no event**: if the snapshots before and after show the same (e.g. the same colour set again; timestamps do not count), [[log_event]] stops right at the start (\`.no_change(changes)\`). So there is no empty undo step where Ctrl+Z seems to do nothing. The check sits centrally here, so it covers every function that sets something.
 - \`desc\` is a short description for the interface (“Coding added: 'Team' in Interview 1 (characters 120–245)”).
 - \`changes\` are the **before/after snapshots** for undo. With \`dataframe = "rows"\`, table rows are saved as JSON objects.
 - \`dbAppendTable\` appends the row. Events are **only appended**, never changed.
@@ -293,7 +294,8 @@ So the audit trail does **three jobs** at once: traceability for research, the b
     { q: "Which three jobs does the table events do?", o: ["Log, undo/redo, automatic backup trigger", "Export, import, translation", "Rendering, statistics, search", "Only the log"], a: 0 },
     { q: "What is .jellyqda_env$auto_busy for in log_event()?", o: ["Shows a loading animation", "Prevents the automatic backup from triggering itself again with its own event", "Locks the database", "Counts events"], a: 1 },
     { q: "What happens when the automatic backup fails (e.g. the disk is full)?", o: ["The action is undone", "The error is caught, the action stays saved", "R crashes", "The project is closed"], a: 1, w: "tryCatch(..., error = function(e) NULL)." },
-    { t: "in", q: "After how many events is an automatic backup made by default?", a: ["25"], w: "qda_open(path, auto_snapshot = 25)" }
+    { t: "in", q: "After how many events is an automatic backup made by default?", a: ["25"], w: "qda_open(path, auto_snapshot = 25)" },
+    { q: "You give a code the same colour again. What does log_event() write?", o: ["A new row with an undo step", "Nothing: before and after are the same, so no event and no undo step", "An error message", "An automatic backup"], a: 1, w: ".no_change(changes) at the start of log_event()." }
   ]
 });
 
