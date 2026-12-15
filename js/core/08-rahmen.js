@@ -25,12 +25,21 @@ function view(html, tab) { setTab(tab); app.innerHTML = '<div class="view">' + s
 // Begleit-Qualle: wächst mit den XP
 var BUDDY_STAGE = [0, 1, 1, 2, 3, 4, 4];
 var BUDDY_TIPS = [T("Blubb! Jede Lektion lässt mich wachsen."), T("Tipp: Tippe im Code auf ein Wort, dann erkläre ich es dir."), T("Hast du heute schon eine Qualle gefüttert?"), T("Im Skill-Tree leuchten die Skills, die du als Nächstes lernen kannst."), T("Abtippen gibt Bonus-Futter!"), T("Ich bin aus R-Code gemacht. Fast.")];
+// Blubberblasen im Begleit-Aquarium: steigen in verschiedenen Größen und Tempi auf
+function buddyBubbles() {
+  var out = "";
+  [[14, 5, 6, 0], [28, 8, 8, 2.5], [63, 4, 5.5, 1.2], [76, 7, 7.5, 4], [88, 5, 6.5, 5.5], [40, 3, 5, 3.6]].forEach(function (b) {
+    out += '<i class="bub buddy-bub" style="left:' + b[0] + "%;width:" + b[1] + "px;height:" + b[1] + "px;animation-duration:" + b[2] + "s;animation-delay:-" + b[3] + 's"></i>';
+  });
+  return out;
+}
+
 function buddy(L, x, nPass) {
   var f = { id: "buddy", name: "buddy", file: "R/open.R", calls: [1, 2, 3, 4, 5], exp: L.n >= 6 };
   var st = BUDDY_STAGE[L.n - 1], size = Math.round((st < 1 ? 150 : 130) * (0.8 + 0.35 * L.frac) * (L.n === 7 ? 1.15 : 1));
   var svg = window.JQGAMES ? JQGAMES.jellySvg(f, { stage: st, mood: "strahlend", size: size }) : "";
   var d = window.depthOf ? depthOf(x) : 0, z = window.zoneOf ? zoneOf(d) : 0;
-  return '<div class="buddy-tank zone-' + z + T('" id="buddy" role="button" tabindex="0" aria-label="Deine Qualle, Stufe ') + L.n + " " + esc(L.name) + ", " + d + ' Meter tief">' + (window.buddyCreatures ? buddyCreatures(d) : "") + '<div class="buddy-depth">' + d + ' m</div><div class="buddy-swim' + (L.n === 7 ? " deep" : "") + '">' + svg + '</div><div class="buddy-say" id="buddy-say" hidden></div><div class="buddy-lbl"><b>' + esc(L.name) + "</b> · " + nPass + "/" + SKILLS.length + ' Skills<div class="meter" style="height:5px;margin-top:4px"><i style="width:' + Math.round(L.frac * 100) + '%;background:#8fd0f5"></i></div></div></div>';
+  return '<div class="buddy-tank zone-' + z + T('" id="buddy" role="button" tabindex="0" aria-label="Deine Qualle, Stufe ') + L.n + " " + esc(L.name) + ", " + d + ' Meter tief">' + (window.buddyCreatures ? buddyCreatures(d) : "") + buddyBubbles() + '<div class="buddy-depth">' + d + ' m</div><div class="buddy-swim' + (L.n === 7 ? " deep" : "") + '">' + svg + '</div><div class="buddy-say" id="buddy-say" hidden></div><div class="buddy-lbl"><b>' + esc(L.name) + "</b> · " + nPass + "/" + SKILLS.length + ' Skills<div class="meter" style="height:5px;margin-top:4px"><i style="width:' + Math.round(L.frac * 100) + '%;background:#8fd0f5"></i></div></div></div>';
 }
 function wireBuddy(el, L) {
   var b = el.querySelector("#buddy"); if (!b) return;
