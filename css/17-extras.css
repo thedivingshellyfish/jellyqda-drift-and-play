@@ -100,3 +100,8 @@
 .swarm.done { border-color: #f3c84b; background: linear-gradient(135deg, rgba(243,200,75,.18), transparent 70%), var(--surface2); }
 .jelly .spark { animation: spark 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes spark { 50% { opacity: .3; transform: scale(.6); } }
+
+/* ---------- Begleit-Aquarium: Fische schauen in Schwimmrichtung, Blubberblasen ---------- */
+.wesen-swim > svg { transform: scaleX(-1); }
+.buddy-bub { animation-name: buddybub; }
+@keyframes buddybub { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; } 50% { transform: translate(5px, -130px); } 100% { transform: translate(-3px, -260px); opacity: 0; } }
