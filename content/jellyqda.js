@@ -283,12 +283,13 @@ Zusätzlich kann **jedes Coding** einen kurzen Kommentar tragen (\`codings.memo\
   id: "k-audit", branch: "kern", title: "Der Audit-Trail", short: "Audit", req: ["k-schema"], xp: 40,
   files: ["R/events.R", "R/utils.R"], fns: ["log_event", "qda_events"],
   lesson: `
-**Jede** Aktion in jellyqda endet mit einem Aufruf von [[log_event]]. Das Ergebnis ist eine Zeile in der Tabelle \`events\`: \`action\` (z. B. \`coding_add\`), \`details\` (JSON) und \`created_at\` (Zeitstempel).
+**Jede** Aktion in jellyqda endet mit einem Aufruf von [[log_event]]. Das Ergebnis ist eine Zeile in der Tabelle \`events\`: \`action\` (z. B. \`coding_add\`), \`details\` (JSON) und \`created_at\` (Zeitstempel) – außer die Aktion hat nichts verändert.
 
-{{fn:log_event|33}}
+{{fn:log_event|40}}
 
 Was hier passiert:
 
+- **Keine Änderung, kein Event**: Zeigen die Schnappschüsse vorher und nachher dasselbe (z. B. dieselbe Farbe noch einmal gesetzt; Zeitstempel zählen dabei nicht), bricht [[log_event]] gleich am Anfang ab (\`.no_change(changes)\`). So entsteht kein leerer Undo-Schritt, bei dem Strg+Z scheinbar nichts tut. Die Prüfung sitzt zentral hier, damit sie für jede Funktion gilt, die etwas setzt.
 - \`desc\` ist eine kurze Beschreibung für die Oberfläche („Coding hinzugefügt: 'Team' in Interview 1 (Zeichen 120–245)“).
 - \`changes\` sind die **Vorher/Nachher-Schnappschüsse** für Undo. Mit \`dataframe = "rows"\` werden Tabellenzeilen als JSON-Objekte gespeichert.
 - \`dbAppendTable\` hängt die Zeile an. Events werden **nur angehängt**, nie verändert.
@@ -301,7 +302,8 @@ Der Audit-Trail hat damit **drei Aufgaben** auf einmal: Nachvollziehbarkeit für
     { q: "Welche drei Aufgaben erfüllt die Tabelle events?", o: ["Protokoll, Undo/Redo, Auto-Backup-Auslöser", "Export, Import, Übersetzung", "Rendering, Statistik, Suche", "Nur Protokoll"], a: 0 },
     { q: "Wozu dient .jellyqda_env$auto_busy in log_event()?", o: ["Zeigt eine Ladeanimation", "Verhindert, dass das Auto-Backup sich beim eigenen Event erneut auslöst", "Sperrt die Datenbank", "Zählt Events"], a: 1 },
     { q: "Was passiert, wenn das Auto-Backup fehlschlägt (z. B. voller Datenträger)?", o: ["Die Aktion wird rückgängig gemacht", "Der Fehler wird abgefangen, die Aktion bleibt gespeichert", "R stürzt ab", "Das Projekt wird geschlossen"], a: 1, w: "tryCatch(..., error = function(e) NULL)." },
-    { t: "in", q: "Nach wie vielen Events wird standardmäßig ein Auto-Backup erstellt?", a: ["25"], w: "qda_open(path, auto_snapshot = 25)" }
+    { t: "in", q: "Nach wie vielen Events wird standardmäßig ein Auto-Backup erstellt?", a: ["25"], w: "qda_open(path, auto_snapshot = 25)" },
+    { q: "Du gibst einem Code noch einmal dieselbe Farbe. Was schreibt log_event()?", o: ["Eine neue Zeile mit Undo-Schritt", "Nichts: Vorher und nachher sind gleich, also kein Event und kein Undo-Schritt", "Eine Fehlermeldung", "Ein Auto-Backup"], a: 1, w: ".no_change(changes) am Anfang von log_event()." }
   ]
 },
 {
